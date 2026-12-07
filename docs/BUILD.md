@@ -1,4 +1,35 @@
-# Building the macOS app
+# Building the Max source
+
+**1.6.1 is a Max 9 source release; no standalone app update is included.** The installed 1.6.0 app remains unchanged. The [earlier app release](https://github.com/modelcollapse/moire/releases/tag/v1.6.0) is separate from this source ZIP.
+
+The maintained structural source is **tools/build_moire.py**. Regenerate the patch and run its source checks:
+
+```sh
+python3 tools/build_moire.py
+node tests/patterns.test.cjs
+node tests/performance.test.cjs
+node tests/layout.test.cjs
+node --test tests/spatial.test.cjs
+node tests/lfo-spatial.test.cjs
+node --test tests/fxpad.test.cjs
+node tests/mixer.test.cjs
+node --test tests/clearing.test.cjs
+python3 tests/check_build.py
+```
+
+Open **Moire.maxpat** from the complete source folder in Max 9. The published ZIP wraps that folder as **Moire Source/**. Keep its scripts, eight voice patches and media together. Source-mode data and recordings are saved beside the patch, independently of the older app's **~/Documents/Moire Data** folder.
+
+## 1.6.1 verification
+
+The [corrected Max source report](../verification/native-source-patterns-1.6.1.json) records **115 passing native checks**: 75 controls/audio checks and 40 source-document reopen/persistence checks. Coverage includes eight stereo voice stems, three FX gain cases, Clear/Undo, recovery, failed writes, legacy data, Unicode roundtrips and kit exclusions. A separate **5-check native probe** passed with the exact production UTF-8 reader. [Native mouse-path checks](../verification/native-mouse-patterns-1.6.1.json) separately passed **5/5**. Source-document reopening is distinct from a standalone process restart. Speaker DACs were removed; human-listening and physical-controller checks are not claimed.
+
+The [historical standalone-candidate report](../verification/native-patterns-1.6.1.json) records 75 passing phase 1 checks and a phase 2 crash during restart/persistence verification. The corrected reader is covered by the source and native reader checks above. The earlier crash record remains separate; no corrected standalone app is tested or accepted for this release.
+
+## Maintainer reference: standalone builds
+
+The existing procedure below is retained for maintenance. It is **outside the 1.6.1 release**: no 1.6.1 app ZIP is supplied or published, and this update does not replace the installed 1.6.0 app. A successful build or ZIP signature check alone does not establish native restart/persistence acceptance.
+
+### Standalone build procedure
 
 The editable source stays next to `Moire.maxpat`. Rebuild the patch first:
 

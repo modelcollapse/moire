@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.6.1 — 2026-12-07
+- Max 9 source release only; no standalone app update. The installed 1.6.0 app remains unchanged.
+- Added Slot selection, Clear Pattern and Undo Clear beneath the pattern squares, with explicit target labels and disabled empty-slot actions.
+- Manual pattern selection stays separate from automatic chain recall, so chain playback cannot move the Clear target. Clearing and undoing edit saved slots without changing the live sound or rhythm.
+- Added persistent history for the last 16 cleared slots. Storing new work into a cleared slot invalidates its stale undo entries.
+- Added read-back verification of pattern writes and a recovery file containing the preceding verified collection, with visible failure/recovery status and valid-primary precedence.
+- Corrected native UTF-8 pattern file reads; Unicode paths, nested metadata and float precision are covered across Clear/Undo/reload.
+
+- Decode pattern files from UTF-8 bytes so chunk boundaries cannot split native strings; preserve Unicode paths, metadata and numeric values through Clear/Undo.
+
+### 1.6.1 verification
+
+The [corrected Max source](verification/native-source-patterns-1.6.1.json) passed **115 native checks**, a separate **5-check native UTF-8 reader probe**, and [5/5 actual mouse-path checks](verification/native-mouse-patterns-1.6.1.json). Human listening and physical MIDI are not claimed. The [standalone-candidate report](verification/native-patterns-1.6.1.json) retains its partial results and failed restart scope; no 1.6.1 app ZIP is included.
+
 ## 1.6.0 — 2026-12-07
 - Added a folding Spatial field for all eight A–H voices, adapting the author's Performance 8 and Field Kit interaction logic to Moiré's monochrome design. Dots edit existing Pan (−1 to +1) and Level (−70 to +6 dB), with A–H tabs for overlapping dots and selected numeric readouts.
 - Added two-way readback from the native controls, including mixer edits, recalls and LFO movement. Opening, selecting or showing the field writes no sound settings; hidden fields stop their readback polling.

@@ -9,7 +9,7 @@ import argparse, hashlib, json, os, plistlib, re, shutil, struct, subprocess, te
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / 'build' / 'standalone'
-VERSION = '1.6.0'
+VERSION = '1.6.1'
 TEMPLATE = Path('/Applications/FX Patcher.app')
 
 LAUNCHER = r'''#import <Foundation/Foundation.h>
@@ -79,6 +79,10 @@ def stage():
     source.mkdir(parents=True, exist_ok=True)
     for asset in list(ROOT.glob('moire.*.js')) + list(ROOT.glob('moire.voice*.maxpat')):
         shutil.copy2(asset, source / asset.name)
+    # The compiler opens this folder as an ordinary source instrument before
+    # taking its snapshot. Give that instance valid source-mode data too.
+    for name in ['moire.kits.json', 'moire.patterns.json', 'moire.map.json']:
+        shutil.copy2(ROOT / name, source / name)
     patch = json.loads((ROOT / 'Moire.maxpat').read_text())
     p = patch['patcher'];p.update(title='Moiré',toolbarvisible=0)
     p['boxes'].append({'box':{'id':'moire-standalone-settings','maxclass':'newobj',
@@ -132,6 +136,9 @@ def collective_resources(data):
 def verify_presentation(source,compiled):
     boxes={entry['box']['id']:entry['box'] for entry in compiled['patcher']['boxes']};checked=0;errors=[];normalizations=0
     autosize={'number','flonum','umenu','comment'}
+    outgoing={entry['patchline']['source'][0] for entry in source['patcher']['lines']}
+    extent=max((b['box'].get('presentation_rect',[0,0,0,0])[0]+b['box'].get('presentation_rect',[0,0,0,0])[2]
+                for b in source['patcher']['boxes'] if b['box'].get('presentation')),default=0)
     for entry in source['patcher']['boxes']:
         box=entry['box']
         if not box.get('presentation'):continue
@@ -140,8 +147,15 @@ def verify_presentation(source,compiled):
             errors.append(box.get('varname',box['id'])+': presentation membership lost');continue
         axes=[0,1];kind=box.get('maxclass');progress=str(box.get('varname','')).startswith('bar_')
         if any(abs(expected[i]-actual[i])>.01 for i in axes):errors.append(box.get('varname',box['id'])+': presentation position changed')
-        sizes=[3] if progress else [2,3]
-        if any(abs(expected[i]-actual[i])>.01 for i in sizes):normalizations+=1
+        # Max expands a read-only message box to fit its live status text.
+        # Keep its position/height exact and require its width to stay onscreen.
+        compiled_outgoing=any(e['patchline']['source'][0]==box['id'] for e in compiled['patcher']['lines'])
+        status=(kind=='message' and other.get('maxclass')=='message' and box.get('ignoreclick')==1
+                and other.get('ignoreclick')==1 and box['id'] not in outgoing and not compiled_outgoing and box.get('text')=='set')
+        if status and not (0<actual[2] and actual[0]+actual[2]<=extent+.01):
+            errors.append(box.get('varname',box['id'])+': live status exceeds the presentation width')
+        sizes=[3] if progress or status else [2,3]
+        if any(abs(expected[i]-actual[i])>.01 for i in [2,3]):normalizations+=1
         if kind not in autosize:
             for i in sizes:
                 target=expected[i]

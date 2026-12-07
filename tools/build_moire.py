@@ -72,7 +72,7 @@ def modfor(num):
     return None
 TRACK_ROW=26   # dedicated audio Mute/Solo, independent of the rhythm lanes
 SH=136+TRACK_ROW   # sample controls, lock, throws, and the dedicated mixer row
-W=1056; CW=128; PT=72; PBODY=PT+26; PH=42; MXT=PBODY+PH+8; top=MXT+26   # Patterns section sits under the header, above the mixer
+W=1056; CW=128; PT=72; PBODY=PT+26; PH=68; MXT=PBODY+PH+8; top=MXT+26   # Patterns section sits under the header, above the mixer
 # header
 panel([8,8,W-16,56],[0.17,0.17,0.18,1])
 lab([16,20,200,34],'Moiré',28,1)
@@ -486,7 +486,7 @@ lab([16,MXT+4,70,18],'Mixer',BODY,1)
 mxh=obj('Hide',None,1,3,['','','int'],cls='textbutton',pres=[88,MXT+2,56,22],mode=0,annotation='Show or hide the eight voices.',fontsize=LAB,**TB)
 fold_button(mxh,'mix',4)
 pjs=obj(None,None,1,1,[''],cls='jsui',pres=[16,PBODY+2,W-32,36],filename='moire.patterns.js',parameter_enable=0,border=0,
-        annotation='Patterns: click a number to play that pattern. Shift-click a number to store the current rhythm there (every voice\'s numbers, which lanes are muted, and the E / F steps; sounds and tempo stay). Stored at once.')
+        annotation='Patterns: click to select and recall; Shift-click to store. The underlined square is the edit target; red is currently playing. Clear Pattern and Undo Clear affect saved slots only.')
 for _c in CHAININ: line(_c,0,pjs,0)
 _trim=obj('js moire.trim.js',ni=1,no=1,ot=[''])   # each voice's Start / Length / Reverse, turned into play position, time and direction
 for pl_ in p['lines']:
@@ -777,6 +777,28 @@ if os.environ.get('MOIRE_DEBUG'):
 # Queue its scheduling at low priority, after initialization. Create the helper
 # last so every established object ID, scripting name and layout stays stable.
 startup_defer=obj('deferlow',ni=1,ot=['']); line(lb,0,startup_defer,0); line(startup_defer,0,dl,0)
+# Explicit pattern editing is independent of automatic chain playback.
+lab([16,PBODY+45,28,16],'Slot',LAB,0,True)
+pat_slot=obj(None,None,1,2,['','bang'],cls='number',pres=[48,PBODY+42,44,22],varname='pattern_slot',minimum=0,maximum=99,
+             annotation='Pattern edit target: 1–99; 0 means none. Selecting a Slot does not recall it or change the sound.')
+pat_sel=obj('prepend select',ot=['']);line(pat_slot,0,pat_sel,0);line(pat_sel,0,pjs,0)
+pat_status=lab([104,PBODY+45,532,18],'Select a pattern square or Slot 1–99',LAB,0,True)
+[x_['box'].update(varname='pattern_status') for x_ in front if x_['box']['id']==pat_status]
+PAT_ACTIONS=[]
+for _name,_label,_message,_x,_width in [('pattern_clear','Clear Pattern','erase',652,196),('pattern_undo','Undo Clear','undoclear',856,184)]:
+    _button=obj(_label,None,1,3,['','','int'],cls='textbutton',pres=[_x,PBODY+42,_width,22],varname=_name,mode=0,ignoreclick=1,
+                annotation='Clear/Undo affects the saved pattern only. The current live rhythm, samples, chain and transport continue unchanged.',fontsize=LAB,**TB)
+    _command=obj(_message,ni=2,ot=[''],cls='message');line(_button,0,_command,0);line(_command,0,pjs,0)
+    line(find('autopattr')[0],1,_button,0);PAT_ACTIONS.append(_button)
+line(find('autopattr')[0],1,pat_slot,0)
+# Existing monochrome textbutton outlines were generated earlier; match them
+# explicitly for these appended actions without renumbering established boxes.
+for _id in PAT_ACTIONS:
+    _r=next(x['box']['presentation_rect'] for x in front if x['box']['id']==_id)
+    _outline={'id':nid(),'maxclass':'panel','numinlets':1,'numoutlets':0,'patching_rect':[2000+_r[0],2000+_r[1],_r[2],_r[3]],'presentation':1,
+              'presentation_rect':list(_r),'bgcolor':[1,1,1,0],'border':1,'bordercolor':[0,0,0,1],'rounded':0,'ignoreclick':1}
+    front.insert(0,{'box':_outline})
+
 for w_ in front:
     if w_['box'].get('text')=='js moire.layout.js LAYOUT_ARGS':
         w_['box']['text']='js moire.layout.js '+' '.join(f'{n} {round(t*1.25)} {round(h*1.25)}' for n,t,h in LAYARGS)

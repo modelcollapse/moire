@@ -5,6 +5,9 @@ import json
 import math
 import re
 import sys
+import importlib.util
+import tempfile
+import copy
 
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[1]
 
@@ -69,6 +72,28 @@ def state_control(name, handler_text, receiver):
     assert not targets(control, 2), f'{name}: mouse-hover outlet must not control instrument state'
     wire(handler, 0, receiver, 0)
 
+
+# Pattern edits are explicit actions, excluded from kit/pattern persistence.
+autopattr = one('autopattr')
+for name, command in [('pattern_clear','erase'),('pattern_undo','undoclear')]:
+    control = byname[name]
+    assert B[control]['maxclass'] == 'textbutton' and B[control]['mode'] == 0
+    assert B[control].get('ignoreclick') == 1, 'Pattern actions begin unavailable before selection/load'
+    handler = one(command)
+    wire(control, 0, handler, 0); wire(handler, 0, pattern, 0)
+    assert not targets(control, 2), 'Pattern action may not use hover outlet'
+    wire(autopattr, 1, control, 0)
+edit_slot = byname['pattern_slot']
+assert B[edit_slot]['minimum'] == 0 and B[edit_slot]['maximum'] == 99
+wire(edit_slot,0,one('prepend select'),0); wire(one('prepend select'),0,pattern,0)
+wire(autopattr,1,edit_slot,0)
+assert 'pattern_slot' not in pattern_names and not any(name.startswith('pattern_') for name in pattern_names)
+status = B[byname['pattern_status']]
+assert status['maxclass'] == 'comment'
+pattern_rect = B[pattern]['presentation_rect']
+for name in ['pattern_slot','pattern_status','pattern_clear','pattern_undo']:
+    box = B[byname[name]]
+    assert box['presentation_rect'][1] >= pattern_rect[1] + pattern_rect[3], 'Pattern toolbar must not overlap squares'
 
 state_control('chain_on', 'prepend chainon', pattern)
 state_control('midi_map', 'prepend learn', one('js moire.map.js'))
@@ -341,4 +366,47 @@ for tempo in (20, 111, 300):
         assert delay >= 0 and straight - delay > 1
         assert math.isclose((straight + delay) / (2 * straight), swing / 100)
 
-print(f'Generated graph passed: {len(B)} main objects, {len(E)} wires, eight compatible stereo players; timing and persistence contracts verified.')
+# A collective compiler first opens a real source copy. Missing configuration
+# files there produce an unavailable-pattern state in the captured interface.
+spec = importlib.util.spec_from_file_location('moire_stage_check', ROOT / 'tools/build_standalone.py')
+standalone = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(standalone)
+with tempfile.TemporaryDirectory(prefix='moire-stage-check-') as directory:
+    standalone.BUILD = Path(directory)
+    stage_report = standalone.stage()
+    staged = standalone.BUILD / 'source'
+    for name in ('moire.kits.json', 'moire.patterns.json', 'moire.map.json'):
+        assert (staged / name).read_bytes() == (ROOT / name).read_bytes(), f'Compiler source data missing or changed: {name}'
+    staged_patch = json.loads((staged / 'Moire.maxpat').read_text())
+    assert standalone.required_scripts(staged_patch) == standalone.required_scripts(json.loads((ROOT / 'Moire.maxpat').read_text()))
+    assert Path(stage_report['compiler']).is_file()
+    assert not Path(stage_report['collective']).exists(), 'Staging must not accept a stale collective'
+
+# Real Max status messages can grow to their live text width; interactive
+# controls and all positions must retain their explicit layout geometry.
+geometry_source=json.loads((ROOT / 'Moire.maxpat').read_text())
+status_id=next(b['box']['id'] for b in geometry_source['patcher']['boxes']
+               if b['box'].get('maxclass')=='message' and b['box'].get('text')=='set'
+               and b['box'].get('ignoreclick')==1 and b['box'].get('presentation'))
+geometry_compiled=copy.deepcopy(geometry_source)
+for entry in geometry_compiled['patcher']['boxes']:
+    b=entry['box'];rect=b.get('presentation_rect')
+    if rect and b.get('maxclass') in ('panel','meter~'):
+        minimum=4 if b['maxclass']=='panel' else 12
+        rect[2]=max(minimum,rect[2]);rect[3]=max(minimum,rect[3])
+status_box=next(b['box'] for b in geometry_compiled['patcher']['boxes'] if b['box']['id']==status_id)
+status_box['presentation_rect'][2]=614
+standalone.verify_presentation(geometry_source,geometry_compiled)
+for fault in ('interactive','compiled_interactive','position','overflow'):
+    expected=copy.deepcopy(geometry_source);actual=copy.deepcopy(geometry_compiled)
+    target=next(b['box'] for b in actual['patcher']['boxes'] if b['box']['id']==status_id)
+    if fault=='interactive':
+        next(b['box'] for b in expected['patcher']['boxes'] if b['box']['id']==status_id)['ignoreclick']=0
+    elif fault=='compiled_interactive':target['ignoreclick']=0
+    elif fault=='position':target['presentation_rect'][0]+=1
+    else:target['presentation_rect'][2]=5000
+    try:standalone.verify_presentation(expected,actual)
+    except ValueError:pass
+    else:raise AssertionError('Presentation guard accepted '+fault+' corruption')
+
+print(f'Generated graph passed: {len(B)} main objects, {len(E)} wires, eight compatible stereo players; timing, persistence and compiler-source data verified.')

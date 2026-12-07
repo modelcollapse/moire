@@ -22,3 +22,6 @@ backups/
 ._*
 .env
 .env.*
+
+# Private pattern recovery and undo state never belongs in a release.
+/moire.patterns.recovery.json

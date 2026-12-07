@@ -1,0 +1,144 @@
+{
+  "complete": true,
+  "passed": true,
+  "observed": [
+    {
+      "selected": 0,
+      "cur": 0,
+      "p23": null,
+      "p24": null,
+      "undo": [],
+      "clearLabel": "Clear Pattern",
+      "undoLabel": "Undo Clear",
+      "clearDisabled": 1,
+      "undoDisabled": 1,
+      "status": "",
+      "at": "2026-12-07T17:32:06.226Z"
+    },
+    {
+      "selected": 0,
+      "cur": 0,
+      "p23": null,
+      "p24": null,
+      "undo": [
+        23,
+        24
+      ],
+      "clearLabel": "Clear Pattern",
+      "undoLabel": "Undo Clear 24",
+      "clearDisabled": 1,
+      "undoDisabled": 0,
+      "status": "Select a pattern square or Slot 1\u201399",
+      "at": "2026-12-07T17:32:06.448Z"
+    },
+    {
+      "selected": 0,
+      "cur": 0,
+      "p23": null,
+      "p24": "h2629608398",
+      "undo": [
+        23
+      ],
+      "clearLabel": "Clear Pattern",
+      "undoLabel": "Undo Clear 23",
+      "clearDisabled": 1,
+      "undoDisabled": 0,
+      "status": "Select a pattern square or Slot 1\u201399 \u00b7 Restored 24; live rhythm unchanged",
+      "at": "2026-12-07T17:32:22.493Z"
+    },
+    {
+      "selected": 0,
+      "cur": 0,
+      "p23": "h2194657159",
+      "p24": "h2629608398",
+      "undo": [],
+      "clearLabel": "Clear Pattern",
+      "undoLabel": "Undo Clear",
+      "clearDisabled": 1,
+      "undoDisabled": 1,
+      "status": "Select a pattern square or Slot 1\u201399 \u00b7 Restored 23; live rhythm unchanged",
+      "at": "2026-12-07T17:32:29.156Z"
+    },
+    {
+      "selected": 24,
+      "cur": 0,
+      "p23": "h2194657159",
+      "p24": "h2629608398",
+      "undo": [],
+      "clearLabel": "Clear Pattern 24",
+      "undoLabel": "Undo Clear",
+      "clearDisabled": 0,
+      "undoDisabled": 1,
+      "status": "Selected: 24 \u00b7 stored",
+      "at": "2026-12-07T17:32:47.154Z"
+    },
+    {
+      "selected": 24,
+      "cur": 0,
+      "p23": "h2194657159",
+      "p24": null,
+      "undo": [
+        24
+      ],
+      "clearLabel": "Clear Pattern 24",
+      "undoLabel": "Undo Clear 24",
+      "clearDisabled": 1,
+      "undoDisabled": 0,
+      "status": "Selected: 24 \u00b7 empty \u00b7 Cleared 24; live rhythm unchanged",
+      "at": "2026-12-07T17:32:54.174Z"
+    },
+    {
+      "selected": 24,
+      "cur": 0,
+      "p23": "h2194657159",
+      "p24": "h2629608398",
+      "undo": [],
+      "clearLabel": "Clear Pattern 24",
+      "undoLabel": "Undo Clear",
+      "clearDisabled": 0,
+      "undoDisabled": 1,
+      "status": "Selected: 24 \u00b7 stored \u00b7 Restored 24; live rhythm unchanged",
+      "at": "2026-12-07T17:33:05.693Z"
+    }
+  ],
+  "checks": {
+    "initial_two_clear_entries": true,
+    "one_mouse_Undo_restored_only_latest24": true,
+    "second_mouse_Undo_restored23": true,
+    "one_mouse_Clear_erased_only_selected24": true,
+    "one_mouse_Undo_restored24_once": true
+  },
+  "scope": "CUA-generated native mouse events in the Max source UI, observed by a passive hash-only recorder. Synthetic test slots23/24 were used with speaker DACs removed. No private pattern payloads, human-listening or physical MIDI claim.",
+  "latest": {
+    "selected": 24,
+    "cur": 0,
+    "p23": "h2194657159",
+    "p24": "h2629608398",
+    "undo": [],
+    "clearLabel": "Clear Pattern 24",
+    "undoLabel": "Undo Clear",
+    "clearDisabled": 0,
+    "undoDisabled": 1,
+    "status": "Selected: 24 \u00b7 stored \u00b7 Restored 24; live rhythm unchanged",
+    "at": "2026-12-07T17:33:05.693Z"
+  },
+  "sequence": 5,
+  "version": "1.6.1",
+  "kind": "native_Max_source_mouse_path",
+  "sourceMainSHA256": "2b7bd4eb6f9f2b9c687145f5e07da5462c2b20782828f05bad4a6b028b92446f",
+  "sourcePatternSHA256": "914c9fddfcadbd0cd92df1d09974b7bb82f78e2a031b1315c7ac33cf0a530c92",
+  "checkCount": 5,
+  "rawReportSHA256": "6e284bc2c5d129a5e001ce9f84e7a0e22c2aa9311df92998ea1b27f5d1a5b826",
+  "fixtureProof": {
+    "sourceOnly": true,
+    "sourceMainSHA256": "2b7bd4eb6f9f2b9c687145f5e07da5462c2b20782828f05bad4a6b028b92446f",
+    "sourcePatternSHA256": "914c9fddfcadbd0cd92df1d09974b7bb82f78e2a031b1315c7ac33cf0a530c92",
+    "entrySHA256": "e1ae0f0aa9c38e1f280b7e4cd5feb3cb2c1cc1fe6f135f15edf88539095b68c8",
+    "observerSHA256": "732a29b38ec0cda23758c63b0ae8885e5913890a96db4a8a9ea65ee3f25fa817"
+  },
+  "privacy": {
+    "privatePatternPayloadsIncluded": false,
+    "localPathsIncluded": false,
+    "syntheticSlotHashesOnly": true
+  }
+}

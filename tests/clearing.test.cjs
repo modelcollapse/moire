@@ -224,16 +224,23 @@ test('failed loads and deletion bound the on-demand pending-hit task', () => {
 
 test('pattern empty and pending-path roundtrips use the authoritative numeric pattr transition', () => {
   const i = instrument();
-  let disk = '';
+  const files={'/instrument/moire.patterns.json':JSON.stringify({slots:{}})};
+  const disk=()=>JSON.parse(files['/instrument/moire.patterns.json']);
   const p = vm.createContext({
     mgraphics: { init() {}, redraw() {} }, include() {},
     moire_home: () => '/instrument/', moire_sample_key: x => String(x),
     patcher: { getnamed: () => null }, arrayfromargs: args => Array.from(args),
     Global: function(name) { return i.globals[name] || (i.globals[name] = {}); },
     Buffer: function() { this.length = () => i.buffer.frames / 48; },
-    Dict: function() {
-      this.parse = text => { this.data = text; };
-      this.export_json = () => { disk = this.data; };
+    File: function(name,mode='read',typelist) {
+      const allowed=typelist===undefined?null:(Array.isArray(typelist)?typelist:[typelist]);
+      this.position=0;this.isopen=(mode==='write'||Object.hasOwn(files,name))&&(!allowed||allowed.includes(name.endsWith('.json')?'JSON':'TEXT'));
+      if(this.isopen&&mode==='write'&&!Object.hasOwn(files,name))files[name]='';
+      Object.defineProperty(this,'eof',{get:()=>Buffer.byteLength(String(files[name]||'')),set:n=>{files[name]=Buffer.from(files[name]).subarray(0,n).toString('utf8');}});
+      this.readstring=()=>{throw Error('Unsafe native text chunk read');};
+      this.readbytes=n=>{const b=Buffer.from(files[name]).subarray(this.position,this.position+n);this.position+=b.length;return Array.from(b);};
+      this.writestring=s=>{files[name]=Buffer.from(files[name]).subarray(0,this.position).toString('utf8')+s;this.position+=Buffer.byteLength(s);};
+      this.close=()=>{};
     },
     messnamed(name, v) {
       if (name !== 'dice_sample_A') return;
@@ -242,10 +249,10 @@ test('pattern empty and pending-path roundtrips use the authoritative numeric pa
     outlet() {}
   });
   vm.runInContext(fs.readFileSync(path.join(root, 'moire.patterns.js'), 'utf8'), p, { filename: 'moire.patterns.js' });
-  i.context.msg_int(0); p.store(3);
-  assert.equal(JSON.parse(disk).slots[3].sampleA, 0);
+  p.load();i.context.msg_int(0); p.store(3);
+  assert.equal(disk().slots[3].sampleA, 0);
   i.select('stereo.wav'); p.store(4);
-  assert.equal(JSON.parse(disk).slots[4].sampleA, 'stereo.wav', 'store during replacement retains the desired new path');
+  assert.equal(disk().slots[4].sampleA, 'stereo.wav', 'store during replacement retains the desired new path');
   p.recall(3); i.advance(20);
   assert.equal(i.globals.moire_samples.A, null);
   assert.equal(i.buffer.frames, 0, 'empty pattern cannot retain the previous sample data');

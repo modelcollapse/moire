@@ -1,0 +1,139 @@
+{
+  "version": "1.6.1",
+  "date": "2026-12-07",
+  "scope": "Isolated native Max File UTF-8 regression probes. No DSP, instrument playback, private user data, human listening or physical MIDI was tested here.",
+  "environment": {
+    "application": "Max",
+    "version": "9.2.1 (b6a40ee953d)",
+    "architecture": "arm64",
+    "macOS": "27.2.1 (26B131)"
+  },
+  "input": {
+    "kind": "Synthetic raw UTF-8 JSON with accented and Japanese text, nested values and long metadata",
+    "sha256": "0e0215dcd087ea33224a2a46ccaca78f3a7b3e03aee5ace26e7991523930ca44",
+    "bytes": 10148,
+    "expectedUTF16CodeUnits": 7862,
+    "expectedUTF16FNV1a32": 946723937,
+    "expectedByteFNV1a32": 3115904242,
+    "patternSlots": 1,
+    "longMetadataCodeUnits": 7500,
+    "splitUTF8CodePoint": {
+      "chunkBoundaryByteOffset": 8192,
+      "codePointBytesHex": "e697a5",
+      "codePointStartByteOffset": 8191
+    }
+  },
+  "unsafeChunkedReadstring": {
+    "complete": false,
+    "crashed": true,
+    "method": "File.readstring(count), followed by string concatenation",
+    "chunkBytes": 2048,
+    "lastDurableEvent": {
+      "stage": "before-native-read",
+      "details": {
+        "position": 6144,
+        "count": 2048,
+        "kind": "string_chunks"
+      }
+    },
+    "lastCompletedPosition": 6144,
+    "crash": {
+      "type": "EXC_BAD_ACCESS",
+      "signal": "SIGSEGV",
+      "subtype": "KERN_INVALID_ADDRESS at 0x0000000000000000",
+      "firstFrame": "js::Interpret(JSContext*, JSStackFrame*, unsigned int, JSInterpMode)"
+    },
+    "interpretation": "The native host crashed during the read beginning at byte 6144, whose requested endpoint splits a UTF-8 code point. The journal recorded the call before it began; no successful return was recorded."
+  },
+  "safeBytesProbe": {
+    "complete": true,
+    "passed": true,
+    "method": "File.readbytes(2048), assemble all bytes, then decode UTF-8 with decodeURIComponent over ASCII percent escapes",
+    "readEndPositions": [
+      2048,
+      4096,
+      6144,
+      8192,
+      10148
+    ],
+    "byteFNV1a32": 3115904242,
+    "summary": {
+      "utf16Length": 7862,
+      "utf16FNV": 946723937,
+      "slots": 1,
+      "metadataTextLength": 7500
+    },
+    "meaning": "The isolated byte reader recovered the expected complete byte stream and decoded text, and JSON.parse succeeded."
+  },
+  "correctedProductionReaderNativeVerification": {
+    "status": "passed",
+    "complete": true,
+    "passed": true,
+    "sourcePatternSHA256": "914c9fddfcadbd0cd92df1d09974b7bb82f78e2a031b1315c7ac33cf0a530c92",
+    "productionPrefixByteExact": true,
+    "checks": {
+      "exactNativeUTF8Read": true,
+      "loaded": true,
+      "clear": true,
+      "undo": true,
+      "reload": true
+    },
+    "nativeRead": {
+      "ok": 1,
+      "length": 7862,
+      "fnv": 946723937,
+      "slots": 1
+    },
+    "states": {
+      "loaded": {
+        "loaded": true,
+        "selected": 0,
+        "cur": 0,
+        "slots": 1,
+        "slotHash": 2940470052,
+        "metadataHash": 1186968440,
+        "undoCount": 0,
+        "has88": true
+      },
+      "cleared": {
+        "loaded": true,
+        "selected": 88,
+        "cur": 0,
+        "slots": 0,
+        "slotHash": 1415952421,
+        "metadataHash": 1186968440,
+        "undoCount": 1,
+        "has88": false
+      },
+      "restored": {
+        "loaded": true,
+        "selected": 88,
+        "cur": 0,
+        "slots": 1,
+        "slotHash": 2940470052,
+        "metadataHash": 1186968440,
+        "undoCount": 0,
+        "has88": true
+      },
+      "reopened": {
+        "loaded": true,
+        "selected": 88,
+        "cur": 0,
+        "slots": 1,
+        "slotHash": 2940470052,
+        "metadataHash": 1186968440,
+        "undoCount": 0,
+        "has88": true
+      }
+    },
+    "method": "Exact production readFile uses File.readbytes(2048) with strict incremental UTF-8 decoding and partial-code-point state across chunks.",
+    "meaning": "The previously crashing raw UTF-8 input loaded through the exact corrected production reader. Native Clear, Undo and reload retained the original pattern and unknown metadata hashes.",
+    "limits": "This is an isolated pattern-reader probe in native Max. Reload is within the probe document; it is not a process-restart, full-instrument, standalone, audio or physical-controller test."
+  },
+  "evidenceSHA256": {
+    "unsafeJournal": "6c40efbc49124a9dc7f4c4837e5e4631faa88b1bf0d60e1e41e0a9fe95caeb6d",
+    "safeBytesJournal": "dd615b303ad1f8ae70f946cbf40f92c38ce2f2e3ecd1f54b223cdda32d19d537",
+    "crashReport": "b4d523536861ad3cfa2620bb30f8cf6d143b78357ad86fcddbe8eea621810759",
+    "correctedProductionProbe": "f514dac9e927c83de5756d90c85265baadfeb7b4ce91e365d2bdad213284dc74"
+  }
+}

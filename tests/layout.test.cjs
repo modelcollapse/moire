@@ -136,6 +136,7 @@ assert.ok(members.get('spatial').includes(named('spatial_view')));
 assert.ok(members.get('fx').includes(named('fxpad_view')));
 assert.ok(members.get('fx').includes(named('Echo_Return')) && members.get('fx').includes(named('Spring_Return')));
 assert.ok(members.get('settings').includes(named('midi_map')));
+for (const name of ['pattern_slot','pattern_status','pattern_clear','pattern_undo']) assert.ok(members.get('pat').includes(named(name)), name+' follows the Patterns fold');
 for (const voice of 'ABCDEFGH') {
   assert.ok(members.get('mix').includes(named(`${voice}_Pan`)));
   assert.ok(members.get('mix').includes(named(`${voice}_Level`)));

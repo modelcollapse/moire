@@ -1,0 +1,25 @@
+{
+  "version": "1.6.1",
+  "captureDate": "2026-12-07",
+  "host": "Max 9",
+  "sourceMainSHA256": "2b7bd4eb6f9f2b9c687145f5e07da5462c2b20782828f05bad4a6b028b92446f",
+  "sourcePatternSHA256": "914c9fddfcadbd0cd92df1d09974b7bb82f78e2a031b1315c7ac33cf0a530c92",
+  "sourceMode": "Canonical factory source, no QA helpers",
+  "zoom": "100%",
+  "playback": "stopped",
+  "scope": "Original unedited native JPEG bytes. Factory pattern 1 demonstration only; factory data restored after closing the capture document. These images establish visible UI, not audio or controller operation.",
+  "images": [
+    {
+      "file": "07-pattern-clear-undo.jpg",
+      "sha256": "9c1dfa6bde8f790d78043acc019a97dae4d266bb6a9af8d4e4698df1ce257985",
+      "bytes": 825703,
+      "view": "Factory pattern 1 selected; Clear Pattern 1 enabled"
+    },
+    {
+      "file": "08-undo-selected-pattern.jpg",
+      "sha256": "bb31640cd8f1e09d83e1b145587401ede2447b3af4146e1ec7f758b2e7822339",
+      "bytes": 830035,
+      "view": "Factory pattern 1 cleared in demo; Undo Clear 1 enabled; live voice settings retained"
+    }
+  ]
+}

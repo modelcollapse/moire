@@ -1,15 +1,15 @@
-# Moiré 1.6.0 — Quick start
+# Moiré 1.6.1 — Max source quick start
 
-Moiré is an eight-voice sample rhythm instrument for live dub. Each voice combines its own rhythm, sample, filter, level and effect sends. The macOS app runs without Max; the editable source opens in Max 9.
+Moiré is an eight-voice sample rhythm instrument for live dub. Each voice combines its own rhythm, sample, filter, level and effect sends. **This is a Max 9 source release; no standalone update is included.** The [earlier 1.6.0 app](https://github.com/modelcollapse/moire/releases/tag/v1.6.0) remains separate.
 
 ## Open and play
 
-1. Extract the complete macOS app ZIP and open **Moire.app**. Keep the editable source folder separately if you want to build or change the instrument.
+1. Extract **Moire-Source.zip** and open **Moire Source/Moire.maxpat** in Max 9. Keep the complete extracted folder, including scripts, voice patches and media.
 2. Choose a **Kit**. The included library has 79 kits; choosing one loads the eight voices' samples and saved settings.
 3. Set **BPM**, then click **Play**. The button reads **Playing** while the clock runs; click it again to stop.
 4. Adjust the voice levels, filters, Echo and Spring sends. Hover over a control for its description. Use each section's **Show / Hide** control to make room.
 
-The app stores its editable data in **~/Documents/Moire Data**. On opening, it adds missing bundled files and preserves existing kits, patterns and MIDI mappings. Samples from the included library use portable paths.
+Source data lives beside the patch: **moire.kits.json**, **moire.patterns.json**, **moire.patterns.recovery.json**, **moire.map.json** and **recordings/**. The older standalone app uses its independent **~/Documents/Moire Data** folder. Included-library sample paths are portable.
 
 ## Shape a voice
 
@@ -56,6 +56,14 @@ Kits save both return amounts. Pattern recall leaves them unchanged. Older kits 
 
 For a quick check, enter `1 2`, press Return, set Bars to **1**, turn Chain on and press Play. Both slots must already be stored. The red pattern frame moves once per bar and loops. Stop pauses its position; turn Chain off and on to restart from the first entry.
 
+### Clear a saved pattern and undo it
+
+Click a pattern square or choose its number with **Slot**. The **Clear Pattern** button names that selected slot and is inactive for an empty slot. Clearing removes the saved pattern, while the current sound and rhythm continue. Chain playback skips the empty slot on a later normal boundary. Automatic chain changes leave your Clear target alone.
+
+**Undo Clear** names the slot it will restore. It restores the saved data without recalling it; click the square to hear it. Up to 16 cleared patterns can be recovered, including after reopening. Storing new work into a cleared slot removes its stale undo entries to protect the new save. The individual voices’ **Clear** buttons continue to clear samples only.
+
+Pattern saves are verified after writing. If the main pattern file becomes unreadable, the previous verified collection can be recovered from `moire.patterns.recovery.json`; a valid main file takes priority. Include that file with your data backups. A save error is shown in the pattern status instead of reporting success.
+
 Use **Store** in the Kit controls to add a kit and **Save** to write the kit collection. Kits and patterns are separate collections.
 
 ## Add modulation or MIDI control
@@ -68,11 +76,11 @@ The BitStream **Buttons** mode selects whole-voice Mute, Echo throws, Spring thr
 
 ## Record and keep your work
 
-Click **Rec**, then choose **Mix** or **Mix + stems**. Click **Rec** again to finish. Stems include eight post-fader stereo voices plus Echo and Spring returns, started together with the mix. WAV files are written under **~/Documents/Moire Data/recordings**.
+Click **Rec**, then choose **Mix** or **Mix + stems**. Click **Rec** again to finish. Stems include eight post-fader stereo voices plus Echo and Spring returns, started together with the mix. In this source release, WAV files are written to **recordings/** beside the patch. The older standalone uses **~/Documents/Moire Data/recordings**.
 
 Watch the voice meters and the main **Output** meters for level. The continuously changing Peak L/R number readouts have been removed from the playing surface.
 
-Keep a backup of **Moire Data** to preserve kits, patterns, mappings and recordings. Keep externally selected sample files at their referenced locations; bundled-library paths move with the data folder.
+Back up the source working folder, its JSON/recovery files, recordings and externally selected samples. Back up the standalone data folder separately if you use the older app. Keep external samples at their referenced locations.
 
 ## Editable Max source
 
@@ -80,4 +88,6 @@ Extract the whole source ZIP and open **Moire.maxpat** in Max 9, keeping its scr
 
 The maintained builder is **tools/build_moire.py**. Make structural changes there and rebuild; edits saved directly into the generated Max patch are overwritten by a rebuild. Build and test instructions are in `docs/BUILD.md` and `tests/README.md`.
 
-The complete 1.6.0 source passed 652 native Max checks, including measured audio for all eight voices and the new controls. The app ZIP was extracted and its strict signature verified. The standalone build uses a local ad hoc signature and is not notarized; physical BitStream verification remains pending.
+## Verification
+
+The [corrected 1.6.1 Max source](verification/native-source-patterns-1.6.1.json) passed **115 native checks**, including numeric audio from all eight voices and source-document reopen/persistence. A separate **5-check native UTF-8 reader probe** and [5/5 native mouse-path checks](verification/native-mouse-patterns-1.6.1.json) passed. The [earlier standalone candidate](verification/native-patterns-1.6.1.json) crashed during restart/persistence testing and is not included as an app update. Human listening and physical BitStream verification remain unclaimed.

@@ -154,3 +154,5 @@ range("lfo_depth7", 0.0, 1.0, 0);
 range("lfo_rate7", 0, 7, 1);
 range("lfo_depth8", 0.0, 1.0, 0);
 range("lfo_rate8", 0, 7, 1);
+range("Echo_Return", 0.0, 1.0, 0);
+range("Spring_Return", 0.0, 1.0, 0);

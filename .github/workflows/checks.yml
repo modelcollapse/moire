@@ -16,4 +16,9 @@ jobs:
       - run: node tests/patterns.test.cjs
       - run: node tests/performance.test.cjs
       - run: node tests/layout.test.cjs
+      - run: node tests/spatial.test.cjs
+      - run: node tests/lfo-spatial.test.cjs
+      - run: node --test tests/fxpad.test.cjs
+      - run: node tests/mixer.test.cjs
+      - run: node tests/clearing.test.cjs
       - run: python3 tests/check_build.py

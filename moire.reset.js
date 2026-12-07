@@ -21,13 +21,21 @@ function remember() {
 }
 function bang() {
   if (!SNAP) SNAP = {};
+  messnamed('moire_mixer', 'begin');
+  try {
+  messnamed('moire_lfo', 'preparepreset');
   messnamed("moire_performance", "alloff");
   messnamed("moire_clear", "bang");     // every voice empty
   outlet(0, "kitclear");                // Kit menu back to "Choose a kit…"
   for (var n in SNAP) { var o = this.patcher.getnamed(n); if (!o) continue; try { o.setvalueof(SNAP[n]); } catch (e) {} }
   // the knobs always go to their fixed starting points, whatever was on screen when Moiré opened
-  var V = "ABCDEFGH", K = { Filter: 1, Res: 0, Echo: 0, Spring: 0, Pan: 0, Pitch: 0, Level: -12, SampleStart: 0, SampleLength: 1, Chance: 1, Reverse: 0, Lock: 0 };
+  var V = "ABCDEFGH", K = { Filter: 1, Res: 0, Echo: 0, Spring: 0, Pan: 0, Pitch: 0, Level: -12, SampleStart: 0, SampleLength: 1, Chance: 1, Reverse: 0, Lock: 0, AudioMute: 0, Solo: 0 };
   for (var i = 0; i < V.length; i++) for (var k in K) { var d = this.patcher.getnamed(V[i] + "_" + k); if (d) d.message("float", K[k]); }
+  for (var f = 0; f < 2; f++) { var r = this.patcher.getnamed(f ? 'Spring_Return' : 'Echo_Return'); if (r) r.message('float', 1); }
+  for (var j = 1; j <= 8; j++) { var l = this.patcher.getnamed('lfo_on' + j); if (l) l.message('int', 0); }
+  } finally {
+    try { messnamed('moire_lfo', 'sync'); } finally { messnamed('moire_mixer', 'end'); }
+  }
   post("Moiré reset: everything back to the start\n");
 }
 var rt = new Task(remember, this); rt.schedule(2500);

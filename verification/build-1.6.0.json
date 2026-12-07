@@ -1,0 +1,24 @@
+{
+  "version": "1.6.0",
+  "sourceMainSHA256": "2497ff06fd05c7c395c0c6e6e2d90e01fc1bf44d4fbd833ff400ab748ceaa102",
+  "collectiveSHA256": "ce65d6a9bdfb7ad428b2b1bfb5961a8ae8405123a9486217bdeecfc4077acdd7",
+  "collectiveBytes": 21008632,
+  "appZipSHA256": "9ad6dcc4014a5fce2868d9cd9dceaaff7fbfe8b8ede31f4da1629a0ae3d29b13",
+  "appZipBytes": 186032854,
+  "compiledRequiredScripts": 23,
+  "compiledVoicePatches": 8,
+  "presentationObjects": 670,
+  "nativeSizeNormalizations": 71,
+  "nativeChecks": 652,
+  "canonicalZipCRC": true,
+  "canonicalExtractedStrictSignature": true,
+  "contentMatchedFiles": 3583,
+  "contentMatchedSymlinks": 18,
+  "architectures": [
+    "arm64",
+    "x86_64"
+  ],
+  "adHocSigned": true,
+  "notarized": false,
+  "scope": "Canonical distribution ZIP; unpacked iCloud folders may acquire FinderInfo metadata. Compiled graph matches source after recorded native serialization; full native audio tests ran in Max, not a separate standalone process."
+}

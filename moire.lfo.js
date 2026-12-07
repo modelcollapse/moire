@@ -15,15 +15,43 @@ function get(name) {
   return v;
 }
 var LAST = {};
+var PRESET_PREPARING = 0;
 function put(name, v) {   // whole-number controls (buttons, menus, rhythm numbers) only hear about real changes
   var o = this.patcher.getnamed(name); if (!o) return; var r = R[name];
   if (r && r.isint) { var n = Math.round(v); if (LAST[name] === n) return; LAST[name] = n; o.message("int", n); } else o.message("float", v);
 }
 function capture(l) { if (l.target && R[l.target]) { delete LAST[l.target]; l.base = get(l.target); } }
 function restore(l) { if (l.target && l.base !== null && R[l.target]) { delete LAST[l.target]; put(l.target, l.base); } l.base = null; }
-function on(i, v) { var l = L[i]; if (!l) return; if (v && !l.on) { l.on = 1; capture(l); } else if (!v && l.on) { l.on = 0; restore(l); outlet(0, "show", i, 0); } }
+// Release old captured centres before kit/Reset writes any new native values.
+// Native On/Target outlets may fire during recall: defer their captures until
+// sync reads the final panel, without changing saved UI, target order or phase.
+function preparepreset() {
+  PRESET_PREPARING = 1;
+  for (var i = 0; i < N; i++) {
+    if (L[i].on) restore(L[i]);
+    L[i].on = 0; L[i].base = null;
+  }
+}
+// Explicit Spatial / X/Y FX gestures move the captured centre without disabling a route.
+// Level accepts the full native fader range; the existing LFO swing range is unchanged.
+function manualbase(name, value) {
+  if (!R[name] || typeof value !== "number" || !isFinite(value)) return;
+  var lo, hi;
+  if (/^[A-H]_(Pan|Level)$/.test(name)) {
+    lo = /_Pan$/.test(name) ? -1 : -70; hi = /_Pan$/.test(name) ? 1 : 6;
+  } else if (name === "Echo_Return" || name === "Spring_Return") {
+    lo = 0; hi = 1;
+  } else return;
+  value = Math.max(lo, Math.min(hi, value));
+  for (var i = 0; i < N; i++) {
+    if (L[i].on && L[i].target === name) L[i].base = value;
+  }
+  delete LAST[name];
+}
+function on(i, v) { var l = L[i]; if (!l || PRESET_PREPARING) return; if (v && !l.on) { l.on = 1; capture(l); } else if (!v && l.on) { l.on = 0; restore(l); outlet(0, "show", i, 0); } }
 function target(i) {
   var l = L[i]; if (!l) return; var name = arrayfromargs(arguments).slice(1).join(" ");
+  if (PRESET_PREPARING) { l.target = (name == "none" ? "" : name); l.base = null; return; }
   if (l.on) restore(l); l.target = (name == "none" ? "" : name); if (l.on) capture(l);
 }
 function shape(i, k) { if (L[i]) L[i].shape = k; }
@@ -45,6 +73,7 @@ function wave(l, ph) {
 var last = Date.now(), beat = 0;
 function tick() {
   var now = Date.now(), dt = Math.min(0.2, (now - last) / 1000); last = now;
+  if (PRESET_PREPARING) return;
   for (var i = 0; i < N; i++) {
     var l = L[i]; if (!l.on || !l.target) continue;
     if (l.base === null) { capture(l); if (l.base === null) continue; }
@@ -61,6 +90,7 @@ function tick() {
 // read every LFO's switch, target, shape, speed and depth back from the panel, so the engine always matches what you see
 // (after the patch opens, a kit loads, or this script reloads)
 function sync() {
+  PRESET_PREPARING = 0;
   var bo = this.patcher.getnamed("BPM"); if (bo) { var b = Number(bo.getvalueof()); if (b > 0) bpm = b; }
   for (var i = 0; i < N; i++) {
     var p = this.patcher, n = i + 1, l = L[i];

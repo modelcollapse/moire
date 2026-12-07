@@ -154,3 +154,5 @@ label("lfo_depth7", "LFO 7 Depth");
 label("lfo_rate7", "LFO 7 Speed");
 label("lfo_depth8", "LFO 8 Depth");
 label("lfo_rate8", "LFO 8 Speed");
+label("Echo_Return", "Echo Return");
+label("Spring_Return", "Spring Return");

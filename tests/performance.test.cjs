@@ -57,8 +57,9 @@ function lastSend(r, name) { return r.events.filter(e => e[0] === 'send' && e[1]
 }
 {
   const r = runtime('moire.performance.js');
-  for (const v of 'ABCDEFGH') { r.control(v + '_Lock', 0); r.control(v + '_FilterType', 0); }
-  for (const m of r.c.MUTES) r.control(m, 1);
+  for (const v of 'ABCDEFGH') { r.control(v + '_Lock', 0); r.control(v + '_FilterType', 0); r.control(v + '_AudioMute', 0); }
+  const rhythmMutes = runtime('moire.dice.mutes.js').c.MUTES;
+  for (const m of rhythmMutes) r.control(m, 1);
   for (const v of 'ABCDEFGH') for (const fx of ['echo', 'spring']) {
     r.c.hold(v, fx, 1); assert.equal(lastSend(r, `throw_${fx}_${v}`), 1);
     r.c.hold(v, fx, 0); assert.equal(lastSend(r, `throw_${fx}_${v}`), 0);
@@ -79,8 +80,15 @@ function lastSend(r, name) { return r.events.filter(e => e[0] === 'send' && e[1]
   }
   r.c.shift(1); r.c.button('A', 127); r.c.button('A', 127); assert.equal(r.controls.A_FilterType.value, 1); assert.equal(r.controls.A_Lock.value, 0);
   r.c.button('A', 0); r.c.button('A', 127); assert.equal(r.controls.A_FilterType.value, 2); r.c.button('A', 0);
-  r.c.shift(0); r.c.mode(0); r.c.button('A', 127); r.c.button('A', 127);
-  assert.equal(r.controls.t2.value, 0); assert.equal(r.controls.t2.writes.length, 1); assert.equal(r.controls.t3.value, 1); assert.equal(r.controls.t4.value, 1);
+  r.c.shift(0); r.c.mode(0);
+  for (const v of 'ABCDEFGH') {
+    r.c.button(v, 127); r.c.button(v, 127);
+    assert.equal(r.controls[v + '_AudioMute'].value, 1, 'mode 0 mutes the entire track');
+    assert.equal(r.controls[v + '_AudioMute'].writes.length, 1, 'held MIDI buttons do not toggle repeatedly');
+    r.c.button(v, 0); r.c.button(v, 127); r.c.button(v, 0);
+    assert.equal(r.controls[v + '_AudioMute'].value, 0);
+  }
+  for (const name of rhythmMutes) { assert.equal(r.controls[name].value, 1); assert.equal(r.controls[name].writes.length, 0, 'audio mute leaves every rhythm lane unchanged'); }
   r.c.hold('H', 'spring', 1); r.c.notifydeleted(); assert.equal(lastSend(r, 'throw_spring_H'), 0, 'closing patch clears holds');
 }
 {

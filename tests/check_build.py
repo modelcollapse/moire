@@ -3,6 +3,7 @@ from pathlib import Path
 import collections
 import json
 import math
+import re
 import sys
 
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[1]
@@ -53,6 +54,10 @@ route = one('route A B C D E F G H')
 wire(trim, 0, route, 0)
 pattern = next(i for i, b in B.items() if b.get('filename') == 'moire.patterns.js')
 pattern_names = set(next(b['text'][6:].split() for b in B.values() if b.get('text', '').startswith('names A_')))
+target_order = re.findall(r'^range\("([^"]+)"', (ROOT / 'moire.lfo.targets.js').read_text(), re.M)
+legacy_order = json.loads((ROOT / 'tests/fixtures/lfo-order-1.5.1.json').read_text())['names']
+assert target_order == legacy_order + ['Echo_Return', 'Spring_Return'], 'Every saved legacy LFO index must remain stable; only append the two new returns'
+assert not any(name.endswith(('_AudioMute', '_Solo')) for name in target_order), 'Track state must stay outside dice and rhythm target enumeration'
 
 
 def state_control(name, handler_text, receiver):
@@ -69,8 +74,200 @@ state_control('chain_on', 'prepend chainon', pattern)
 state_control('midi_map', 'prepend learn', one('js moire.map.js'))
 for lfo_index in range(8):
     state_control(f'lfo_on{lfo_index + 1}', f'prepend on {lfo_index}', one('js moire.lfo.js 8'))
+wire(one('receive moire_lfo'), 0, one('js moire.lfo.js 8'), 0)
+
+# The native startup probe reproduced a discarded direct loadbang clock. Its
+# proven fix schedules that clock after low-priority patch initialization.
+startup_delay = one('delay 400')
+startup_defer = one('deferlow')
+startup_sources = [(a, ao) for a, ao, b, bi in E if b == startup_delay and bi == 0]
+assert startup_sources == [(startup_defer, 0)], 'Startup defaults must use the proven low-priority boundary'
+assert any(B[a].get('text') == 'loadbang' for a, ao, b, bi in E if b == startup_defer and bi == 0)
+
+# Evaluate the generated Max expression instead of another copy of its formula.
+# A stale stopped counter must stay inside the actual visual outline when its
+# rhythm length shrinks, including a temporarily zero denominator.
+rhythm_bars = 0
+for expr_id, expr_box in B.items():
+    expression = expr_box.get('text', '')
+    if not expression.startswith('expr ') or '$i1' not in expression or '$i2' not in expression:
+        continue
+    bar_routes = [b for b, bi in targets(expr_id, 0) if B[b].get('text', '').startswith('prepend bar ')]
+    if not bar_routes:
+        continue
+    assert len(bar_routes) == 1
+    fill_name = B[bar_routes[0]]['text'].split()[2]
+    fill_rect = B[byname[fill_name]]['presentation_rect']
+    outlines = [b['presentation_rect'][2] for b in B.values() if b.get('maxclass') == 'panel' and b.get('presentation') and b.get('border') == 1 and b.get('presentation_rect', [])[:2] == fill_rect[:2] and b['presentation_rect'][3] == fill_rect[3]]
+    assert outlines, 'Every rhythm fill needs a visible width bound'
+    bound = max(outlines)
+    for denominator in (0, 1, 2, 3, 7, 16, 32, 64):
+        previous = 0
+        for counter in (-100, -1, 0, 1, 2, 6, 15, 31, 63, 1000, 2147483647):
+            native_math = expression[5:].replace('\\,', ',').replace('$i1', str(counter)).replace('$i2', str(denominator))
+            width = eval(native_math, {'__builtins__': {}}, {'min': min, 'max': max})
+            assert math.isfinite(width) and 1 <= width <= bound, f'Rhythm bar escapes {bound}px after length change: {counter}/{denominator} -> {width}'
+            assert width >= previous, 'Progress remains monotone until its visual bound'
+            previous = width
+    rhythm_bars += 1
+assert rhythm_bars == 11, f'Expected all eleven rhythm progress bars, checked {rhythm_bars}'
+
+# Every MIDI control belongs to the same bottom Settings fold, including the old
+# always-visible input and controller mode row. Moving UI must not change MIDI routes.
+layout = next(i for i, b in B.items() if b.get('text', '').startswith('js moire.layout.js '))
+layout_args = B[layout]['text'].split()[2:]
+sections = {layout_args[i]: (float(layout_args[i + 1]), float(layout_args[i + 2])) for i in range(0, len(layout_args), 3)}
+assert len(layout_args) == 3 * len(sections), 'Each folding section must have one unambiguous body'
+assert 'settings' in sections and 'midi' not in sections
+settings_top, settings_height = sections['settings']
+steps_top, steps_height = sections['steps']
+assert settings_top > steps_top + steps_height, 'Settings must sit below Steps'
+settings_button = one('⚙ SETTINGS +')
+toggle_settings = one('toggle settings')
+wire(settings_button, 0, toggle_settings, 0)
+wire(toggle_settings, 0, layout, 0)
+# textbutton text takes one symbol: keep the multiword gear label quoted.
+assert ids('text "⚙ SETTINGS +"') and ids('text "⚙ SETTINGS −"'), 'Settings label must survive native fold updates as one symbol'
+assert not targets(settings_button, 2), 'Settings opens on click, not pointer hover'
+assert B[settings_button]['presentation_rect'][1] < settings_top
+wire(one('hide settings'), 0, layout, 0)
+assert not ids('hide midi'), 'The old inline MIDI fold must be removed'
+map_js = one('js moire.map.js')
+input_menu = next(a for a, ao, b, bi in E if b == one('prepend input'))
+target_menu = next(b for b, bi in targets(map_js, 3))
+status = next(b for b, bi in targets(map_js, 0))
+mode_button = next(i for i, b in B.items() if b.get('annotation', '').startswith('BitStream voice buttons:'))
+activity = next(i for i, b in B.items() if b.get('annotation', '').startswith('MIDI light:'))
+map_clear = next(i for i in ids('Clear') if B[i].get('annotation', '').startswith('Remove the mapping'))
+settings_controls = [input_menu, target_menu, status, mode_button, activity, byname['midi_map'], map_clear, one('Clear all')]
+settings_controls += [i for i, b in B.items() if b.get('presentation') and b.get('text') in ('MIDI', 'Input', 'Buttons', 'Map', 'Control')]
+for control in settings_controls:
+    x, y, width, height = B[control]['presentation_rect']
+    assert settings_top <= y and y + height <= settings_top + settings_height, f'{B[control].get("text", control)} escapes Settings fold'
+wire(input_menu, 1, one('prepend input'), 0)
+wire(map_js, 2, input_menu, 0)
+wire(one('prepend input'), 0, map_js, 0)
+assert 'Button_mode' in byname, 'Keep the saved controller button mode name'
+wire(input_menu, 1, one('alloff'), 0)
+wire(one('alloff'), 0, perf, 0)
+assert not ids('Peak L / R'), 'Output meters replace the rapidly updating numeric readouts'
+output_meters = [b for b in B.values() if b.get('maxclass') == 'meter~' and b.get('presentation') and b['presentation_rect'][1] < 72]
+assert len(output_meters) == 2, 'Keep both stereo Output meters'
+assert B['lim']['text'] == 'limi~ 2 @preamp -9. @threshold -1.5 @release 150. @dcblock 1', 'Visual cleanup must preserve limiter safety'
+
+# Spatial is another view of the same eight native Pan/Level controls. It must
+# round-trip native state and explicitly hand manual gestures to the existing
+# LFO engine, with polling following the actual layout state.
+spatial_view = byname['spatial_view']
+spatial_bridge = byname['spatial_control']
+spatial_button = byname['spatial_button']
+assert B[spatial_view]['maxclass'] == 'jsui' and B[spatial_view]['filename'] == 'moire.spatial.js'
+assert B[spatial_view]['parameter_enable'] == 0, 'The view must not introduce a second saved mixer state'
+assert B[spatial_bridge]['text'] == 'js moire.spatial.control.js'
+assert B[spatial_bridge]['numoutlets'] == 2
+assert targets(spatial_view, 0) == [(spatial_bridge, 0)], 'Gestures must go through the native-control bridge'
+assert targets(spatial_bridge, 0) == [(spatial_view, 0)], 'Readback must return to the exact visible Spatial view'
+assert targets(spatial_bridge, 1) == [(one('js moire.lfo.js 8'), 0)], 'Explicit Spatial edits must reach the production LFO bases'
+spatial_top, spatial_height = sections['spatial']
+mix_top, mix_height = sections['mix']
+lfo_top, lfo_height = sections['lfo']
+assert mix_top + mix_height < spatial_top and spatial_top + spatial_height < lfo_top
+x, y, width, height = B[spatial_view]['presentation_rect']
+assert spatial_top <= y and y + height <= spatial_top + spatial_height, 'Spatial view escapes its fold body'
+assert B[spatial_button]['presentation_rect'][1] < spatial_top
+wire(spatial_button, 0, one('toggle spatial'), 0)
+wire(one('autopattr'), 1, spatial_button, 0)
+wire(one('toggle spatial'), 0, layout, 0)
+assert not targets(spatial_button, 2), 'Spatial opens on click, not pointer hover'
+spatial_default = one('hide spatial')
+wire(spatial_default, 0, layout, 0)
+assert any(B[a].get('text') == 'delay 600' for a, ao, b, bi in E if b == spatial_default), 'Spatial must open folded through the existing startup sequence'
+fold_route = next(b for b, bi in targets(layout, 0) if B[b].get('text', '').startswith('route '))
+fold_names = B[fold_route]['text'].split()[1:]
+assert set(fold_names) == set(sections), 'Every actual fold must report its state'
+spatial_visible = next(b for b, bi in targets(fold_route, fold_names.index('spatial')) if B[b].get('text') == 'prepend visible')
+assert targets(spatial_visible, 0) == [(spatial_bridge, 0)], 'Hidden Spatial must stop its own polling, not another JS instance'
+
+fx_view = byname['fxpad_view']; fx_bridge = byname['fxpad_control']; fx_button = byname['fxpad_button']
+assert B[fx_view]['maxclass'] == 'jsui' and B[fx_view]['filename'] == 'moire.fxpad.js'
+assert B[fx_view]['parameter_enable'] == 0
+assert B[fx_bridge]['text'] == 'js moire.fxpad.control.js'
+assert targets(fx_view, 0) == [(fx_bridge, 0)] and targets(fx_bridge, 0) == [(fx_view, 0)]
+assert targets(fx_bridge, 1) == [(one('js moire.lfo.js 8'), 0)]
+fx_top, fx_height = sections['fx']
+assert spatial_top + spatial_height < fx_top and fx_top + fx_height < lfo_top, 'Global FX belongs between Spatial and LFOs'
+fx_rect = B[fx_view]['presentation_rect']
+assert fx_top <= fx_rect[1] and fx_rect[1] + fx_rect[3] <= fx_top + fx_height
+wire(fx_button, 0, one('toggle fx'), 0); wire(one('toggle fx'), 0, layout, 0)
+wire(one('autopattr'), 1, fx_button, 0)
+assert not targets(fx_button, 2)
+wire(one('hide fx'), 0, layout, 0)
+fx_visible = next(b for b, bi in targets(fold_route, fold_names.index('fx')) if B[b].get('text') == 'prepend visible')
+assert targets(fx_visible, 0) == [(fx_bridge, 0)]
+for fx in ('Echo', 'Spring'):
+    dial = byname[fx + '_Return']; value = B[dial]['saved_attribute_attributes']['valueof']
+    assert B[dial]['maxclass'] == 'live.dial' and value['parameter_mmin'] == 0 and value['parameter_mmax'] == 1
+    assert value['parameter_initial'] == [1.], 'Return 1 must preserve the existing wet level'
+    dial_rect = B[dial]['presentation_rect']
+    assert fx_top <= dial_rect[1] and dial_rect[1] + dial_rect[3] <= fx_rect[1], 'Native return controls must not overlap the XY pad'
+    ramp = byname[fx + '_return_ramp']; coefficient = targets(dial, 0)
+    assert len(coefficient) == 1 and B[coefficient[0][0]]['text'] == 'pack f 10'
+    wire(coefficient[0][0], 0, ramp, 0)
+    assert B[ramp]['text'] == 'line~ 1.'
+    for side in 'LR':
+        wet_gate = byname[fx + '_return_' + side]
+        wire(ramp, 0, wet_gate, 1)
+        assert {B[b].get('text') for b, bi in targets(wet_gate, 0)} == {f'send~ bryan_bus{side}', f'send~ stem_{fx.lower()}{side}'}, 'Master and recorded FX must share the return gain'
+        wet_source = next(a for a, ao, b, bi in E if b == wet_gate and bi == 0)
+        assert B[wet_source]['text'].startswith('tapout~') if fx == 'Echo' else B[wet_source]['text'] == 'onepole~ 3800'
+    assert fx + '_Return' not in pattern_names, 'Whole-mix FX returns stay out of rhythm patterns'
+
+main_boxes = json.loads((ROOT / 'Moire.maxpat').read_text())['patcher']['boxes']
+draw_order = [item['box']['id'] for item in main_boxes]
+record_overlay = [i for i, b in B.items() if b.get('varname', '').startswith('recdlg')]
+assert record_overlay and all(draw_order.index(i) < draw_order.index(spatial_view) for i in record_overlay), 'Record choices must remain above the new Spatial panel'
 
 for v, mid in zip('ABCDEFGH', ('obj-15', 'obj-237', 'obj-254', 'obj-342', 'obj-364', 'obj-554', 'obj-33', 'obj-70')):
+    pan = byname[v + '_Pan']; level = byname[v + '_Level']
+    for control, kind, limits, initial in ((pan, 'live.dial', (-1., 1.), [0.]), (level, 'live.slider', (-70., 6.), [-12.])):
+        assert B[control]['maxclass'] == kind and B[control]['presentation'], f'{v}: preserve the original native mixer control'
+        value = B[control]['saved_attribute_attributes']['valueof']
+        assert (value['parameter_mmin'], value['parameter_mmax']) == limits, f'{v}: native control range changed'
+        assert value['parameter_initial'] == initial, f'{v}: opening the new view must not change sound defaults'
+    assert v + '_Pan' in pattern_names and v + '_Level' not in pattern_names, 'Preserve existing pattern Pan/Level recall semantics'
+    assert B[byname[v + '_Stereo']]['minimum'] == 0 and B[byname[v + '_Stereo']]['maximum'] == 1
+    gains = [b for b, bi in targets(level, 0) if B[b]['maxclass'] == 'live.gain~']
+    assert len(gains) == 1, f'{v}: Level must drive its existing single native gain stage'
+    for suffix in ('AudioMute', 'Solo'):
+        button = byname[v + '_' + suffix]
+        assert B[button]['maxclass'] == 'textbutton' and B[button]['mode'] == 1 and B[button]['outputmode'] == 1
+        change_route = targets(button, 0)
+        assert len(change_route) == 1 and B[change_route[0][0]]['text'] == 'changed'
+        wire(change_route[0][0], 0, byname['mixer_control'], 0)
+        assert not targets(button, 2), 'Mute/Solo uses actual activation, not pointer hover'
+        assert v + '_' + suffix not in pattern_names
+        assert not ids(f'range {v}_{suffix} 0 1 1'), 'Do not add track state to shared dice/LFO rhythm targets'
+        assert any(B[a].get('text') == '0' for a, ao, b, bi in E if b == button), 'Neutral defaults must be explicit'
+    clear_button = byname[v + '_ClearSample']; clear_route = targets(clear_button, 0)
+    assert B[clear_button]['mode'] == 0 and not targets(clear_button, 2)
+    wire(one('autopattr'), 1, clear_button, 0)   # a saved action value must never clear a recalled sample
+    assert len(clear_route) == 1 and B[clear_route[0][0]]['text'] == '0', 'Clear must emit numeric empty state'
+    wire(clear_route[0][0], 0, one('pattr sample' + v), 0)
+    wire(one('pattr sample' + v), 0, one('js moire.name.js ' + v), 0)
+    assert not any(B[a].get('text') == 'set 0' for a, ao, b, bi in E if b == one('pattr sample' + v)), 'Silent pattr reset leaves stale sample state'
+    ramp = byname[v + '_audibility_ramp']
+    assert B[ramp]['text'] == 'line~ 1.'
+    gate_pack = targets(one('receive audibility_' + v), 0)
+    assert len(gate_pack) == 1 and B[gate_pack[0][0]]['text'] == 'pack f 10'
+    wire(gate_pack[0][0], 0, ramp, 0)
+    for ch, side in enumerate('LR'):
+        gate = byname[v + '_audibility_' + side]
+        wire(ramp, 0, gate, 1); wire(gate, 0, gains[0], ch)
+        signal_inputs = [(a, ao) for a, ao, b, bi in E if b == gains[0] and bi == ch and B[a].get('outlettype', [])[ao:ao + 1] == ['signal']]
+        assert signal_inputs == [(gate, 0)], 'Every signal input to the fader must pass its independent audio gate'
+    assert {B[b].get('text') for b, bi in targets(pan, 0)} == {'expr min(1.\\,1.-$f1)', 'expr min(1.\\,1.+$f1)'}, 'Spatial must retain the existing stereo balance law'
+    for ch, side in enumerate('LR'):
+        wire(gains[0], ch, one(f'send~ stem_{v}{side}'), 0)
     for suffix in ('SampleStart', 'SampleLength', 'Chance', 'Reverse', 'Lock'):
         assert v + '_' + suffix in byname
     for suffix in ('SampleStart', 'SampleLength', 'Chance', 'Reverse'):
@@ -104,6 +301,8 @@ for v, mid in zip('ABCDEFGH', ('obj-15', 'obj-237', 'obj-254', 'obj-342', 'obj-3
     assert V['player']['text'] == f'groove~ sample{v} 2 @loop 0'
     assert V['player']['numinlets'] == 3 and V['player']['numoutlets'] == 3
     assert V['env']['text'] == 'line~' and V['env']['numoutlets'] == 2
+    assert V['clear-receive']['text'] == f'receive vclear_{v}' and V['clear-release']['text'] == '0 5'
+    assert ('clear-receive', 0, 'clear-release', 0) in VE and ('clear-release', 0, 'env', 0) in VE, 'Clear releases the existing envelope and its normal free/sleep completion'
     assert V['hit']['text'] == 't b b b b'
     for param, outlet in (('rate', 2), ('pos', 1), ('time', 0)):
         assert ('hit', outlet, param, 0) in VE, 'Latch speed, then position, then start envelope'

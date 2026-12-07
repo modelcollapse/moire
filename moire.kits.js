@@ -21,7 +21,20 @@ function build() {
 }
 function choose(i) {
   if (i <= 0 || i > slots.length) return;
-  want = i; outlet(0, "recall", slots[i - 1]);
+  // Old kits have no dedicated Mute/Solo or global-return fields. Establish
+  // neutral defaults first, then let saved new fields override them. Suppress
+  // intermediate audibility changes while the native pattr recall completes.
+  want = i; messnamed('moire_mixer', 'begin');
+  try {
+    messnamed('moire_lfo', 'preparepreset');
+    messnamed('moire_mixer', 'defaults');
+    for (var k = 0; k < 2; k++) {
+      var o = this.patcher.getnamed(k ? 'Spring_Return' : 'Echo_Return'); if (o) o.message('float', 1);
+    }
+    outlet(0, "recall", slots[i - 1]);
+  } finally {
+    try { messnamed('moire_lfo', 'sync'); } finally { messnamed('moire_mixer', 'end'); }
+  }
 }
 function store() {
   var n = 1; for (var i = 0; i < slots.length; i++) n = Math.max(n, slots[i] + 1);

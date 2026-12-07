@@ -23,7 +23,9 @@ function store(n) {
   var s = {};
   for (var i = 0; i < NAMES.length; i++) { var o = this.patcher.getnamed(NAMES[i]); if (o) { var v = o.getvalueof(); s[NAMES[i]] = (v instanceof Array) ? v[0] : v; } }
   var G = new Global("moire_samples"), V = "ABCDEFGH";
-  for (var j = 0; j < V.length; j++) if (G[V[j]]) s["sample" + V[j]] = G[V[j]];   // the sounds, too
+  // New patterns preserve an explicitly empty voice. Old missing keys still
+  // retain their original meaning: leave that voice's current sample alone.
+  for (var j = 0; j < V.length; j++) s["sample" + V[j]] = G[V[j]] || 0;
   P[n] = s; cur = n; save(); mgraphics.redraw();
 }
 function recall(n) {
@@ -31,6 +33,8 @@ function recall(n) {
   for (var k in s) {
     if (/^sample[A-H]$/.test(k)) {
       var v = k.slice(6), G = new Global("moire_samples"), same = false;
+      // Numeric zero follows the same pattr/name Clear route as the UI and kits.
+      if (s[k] === 0) { messnamed("dice_sample_" + v, 0); continue; }
       // Repeated chain entries keep the existing buffer ringing; an empty buffer still needs a reload.
       try { same = G[v] && moire_sample_key(G[v]) == moire_sample_key(s[k]) && new Buffer("sample" + v).length() > 0; } catch (e) {}
       if (!same) messnamed("dice_sample_" + v, s[k]);

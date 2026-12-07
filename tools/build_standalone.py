@@ -9,7 +9,7 @@ import argparse, hashlib, json, os, plistlib, re, shutil, struct, subprocess, te
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / 'build' / 'standalone'
-VERSION = '1.5.1'
+VERSION = '1.6.0'
 TEMPLATE = Path('/Applications/FX Patcher.app')
 
 LAUNCHER = r'''#import <Foundation/Foundation.h>
@@ -93,13 +93,18 @@ def stage():
     entry = source / 'Moire.maxpat';entry.write_text(json.dumps(patch,indent=1)+'\n')
     # The compiler opens only this staged patch and closes both it and itself.
     report=BUILD/'compile-results.json';output=BUILD/'Moire.mxf'
+    layouts=[b['box']['text'].split()[2:] for b in p['boxes'] if b['box'].get('text','').startswith('js moire.layout.js ')]
+    if len(layouts)!=1 or not layouts[0] or len(layouts[0])%3:
+        raise ValueError('Expected one folding layout with name/top/height triples')
+    sections=layouts[0][::3]
+    if len(set(sections))!=len(sections):raise ValueError('Duplicate folding section names')
     js='''autowatch=1;inlets=1;outlets=0;var task;var host=this.patcher;
 function save(r){var f=new File(__REPORT__,"write","TEXT");if(f.isopen){f.eof=0;f.writestring(JSON.stringify(r,null,2));f.close();}}
 function loadbang(){messnamed("max","openfile","moire_standalone_compile",__SOURCE__);task=new Task(build,this);task.schedule(1500);}
-function build(){var names=["pat","mix","midi","lfo","steps"];for(var i=0;i<names.length;i++)messnamed("moire_layout","show",names[i]);task=new Task(compileExpanded,this);task.schedule(150);}
+function build(){var names=__SECTIONS__;for(var i=0;i<names.length;i++)messnamed("moire_layout","show",names[i]);task=new Task(compileExpanded,this);task.schedule(150);}
 function compileExpanded(){try{messnamed("max","buildcollective","moire_standalone_compile",__OUTPUT__);messnamed("max","closefile","moire_standalone_compile");var f=new File(__OUTPUT__,"read");var size=f.isopen?f.eof:0;if(f.isopen)f.close();save({complete:true,bytes:size,ok:size>100});}catch(e){save({complete:true,ok:false,error:String(e)});}task=new Task(function(){host.message("dispose");},this);task.schedule(500);}
 function notifydeleted(){if(task)task.cancel();}
-'''.replace('__REPORT__',json.dumps(str(report))).replace('__SOURCE__',json.dumps(str(entry))).replace('__OUTPUT__',json.dumps(str(output)))
+'''.replace('__REPORT__',json.dumps(str(report))).replace('__SOURCE__',json.dumps(str(entry))).replace('__OUTPUT__',json.dumps(str(output))).replace('__SECTIONS__',json.dumps(sections))
     (BUILD/'compile.js').write_text(js)
     compiler={'patcher':{'fileversion':1,'rect':[90,90,450,130],'boxes':[{'box':{'id':'compiler','maxclass':'newobj','text':'js compile.js','patching_rect':[25,50,200,22],'numinlets':1,'numoutlets':0}}],'lines':[]}}
     target=BUILD/'Compile Moire.maxpat';target.write_text(json.dumps(compiler,indent=2)+'\n')

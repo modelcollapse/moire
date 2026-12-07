@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.6.0 — 2026-12-07
+- Added a folding Spatial field for all eight A–H voices, adapting the author's Performance 8 and Field Kit interaction logic to Moiré's monochrome design. Dots edit existing Pan (−1 to +1) and Level (−70 to +6 dB), with A–H tabs for overlapping dots and selected numeric readouts.
+- Added two-way readback from the native controls, including mixer edits, recalls and LFO movement. Opening, selecting or showing the field writes no sound settings; hidden fields stop their readback polling.
+- Added a whole-mix XY FX field beneath Spatial, reusing Field Kit's pad interaction and crosshair drawing. X controls Echo Return and Y controls Spring Return, with native dials above the pad. Both range from 0–100% and default to 100%, preserving existing effect levels; per-voice sends remain independent. Kits save the return amounts; patterns leave them unchanged.
+- Added dedicated audio Mute and Solo for all eight voices. Solos combine and Mute takes priority without changing faders or rhythm lanes. Shared effect tails continue. Kits save both switches; pattern recall leaves them in place. Older kits use neutral Mute/Solo-off and return-at-100% defaults.
+- Added Clear beside every sample choice. Clearing retains the voice's parameters, rhythm and Mute/Solo and never deletes the original file. Explicit empty slots persist in new kit/pattern saves; queued sample loads and metadata callbacks cannot restore a superseded sample.
+- Explicit Spatial/FX gestures update matching active LFO bases only on axes actually moved. LFO assignments and timing remain active. The established Level modulation range stays −40 to +6 dB, and captured bases remain runtime state under the existing saving behavior.
+- BitStream Buttons mode Mute now toggles the dedicated whole-voice audio mute, preserving rhythm lane switches. Solo is available on screen.
+- Moved all MIDI configuration into a bottom Settings fold, closed on startup. Input, Buttons mode, Map, target selection, Clear/Clear all, mapping status and the activity light remain available there.
+- Removed the rapidly updating Peak L/R numbers from presentation while retaining voice and main Output meters.
+- Deferred native startup initialization until patch loading finishes, restoring all factory defaults and the complete kit menu reliably. Rhythm progress widths stay within their columns after a division shrinks.
+- Added control, LFO, mixer, sample-clearing and startup regressions; the complete released source passed 652 native checks, with numeric audio and original screenshots recorded separately.
+
 ## 1.5.1 — 2026-12-07
 - Fixed the Chain, MIDI Map and all eight LFO on/off buttons to send their toggle state instead of mouse-hover state. Their internal enable state now follows the displayed switch even after the pointer leaves.
 - Added graph regressions for all ten controls, including their connections to the production scripts. The existing pattern, timing and audio engines remain unchanged.

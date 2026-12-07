@@ -81,7 +81,7 @@ function instrument(saved = defaults) {
   for (const k of Object.keys(values)) i.controls[k].value = -1;
   p.recall(5);
   for (const [k, v] of Object.entries(values)) assert.equal(i.controls[k].value, v, `${k} recalls independently`);
-  assert.deepEqual(i.samples, [['dice_sample_A', 'hat.wav'], ['dice_sample_E', 'kick.wav']], 'pattern recalls saved sounds');
+  assert.deepEqual(i.samples, [...'ABCDEFGH'].map(v => ['dice_sample_' + v, ({ A: 'hat.wav', E: 'kick.wav' })[v] || 0]), 'new patterns recall saved sounds and explicit empty slots');
   for (const [k, v] of Object.entries(values)) assert.equal(i.saved().slots[5][k], v, `${k} is persisted`);
 }
 {
@@ -97,5 +97,21 @@ function instrument(saved = defaults) {
   i.bufferLengths.sampleE = 500; i.globals.E = 'other-kick.wav';
   i.context.recall(1);
   assert.equal(i.samples.length, 2, 'different samples still load');
+}
+{
+  const i = instrument(), p = i.context;
+  i.globals.A = null;
+  p.store(6);
+  assert.equal(i.saved().slots[6].sampleA, 0, 'a cleared sample is stored as numeric zero');
+  assert.equal(i.saved().slots[6].sampleE, 'kick.wav');
+  i.globals.A = 'replacement.wav'; i.bufferLengths.sampleA = 400;
+  p.recall(6);
+  assert.deepEqual(i.samples.find(x => x[0] === 'dice_sample_A'), ['dice_sample_A', 0], 'empty recall uses the numeric pattr Clear route');
+}
+{
+  const i = instrument({ slots: { 1: { E_Grid: 13 } } });
+  i.context.recall(1);
+  assert.deepEqual(i.samples, [], 'legacy missing sample keys still leave current samples alone');
+  assert.equal(i.globals.A, 'hat.wav');
 }
 console.log('Pattern chain and persistence checks passed.');

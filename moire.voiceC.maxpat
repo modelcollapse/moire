@@ -398,6 +398,42 @@
    },
    {
     "box": {
+     "id": "clear-receive",
+     "maxclass": "newobj",
+     "text": "receive vclear_C",
+     "numinlets": 0,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "patching_rect": [
+      400,
+      300,
+      170,
+      22
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "clear-release",
+     "maxclass": "message",
+     "text": "0 5",
+     "numinlets": 2,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "patching_rect": [
+      400,
+      300,
+      170,
+      22
+     ]
+    }
+   },
+   {
+    "box": {
      "id": "free",
      "maxclass": "message",
      "text": "0",
@@ -764,6 +800,30 @@
     "patchline": {
      "source": [
       "envmsg",
+      0
+     ],
+     "destination": [
+      "env",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "clear-receive",
+      0
+     ],
+     "destination": [
+      "clear-release",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "clear-release",
       0
      ],
      "destination": [

@@ -17,8 +17,10 @@ MIDI channel 1. Bryan's current unit sends eight CC numbers above the manual's d
 | Footswitch | 64 | All voices back to step 1 on the next step |
 | Crossfader | 56 | Tempo 60–180 BPM |
 
-In the MIDI bar, **Buttons** cycles through Mute, Echo throws, Spring throws and Lock. Mute and Lock act once on a press. Throws stay active while the controller sends a held nonzero value and release on zero. The encoder switch retains filter selection. Releasing a throw still works if the encoder state changes while held. Changing modes releases active throws.
+Open **⚙ SETTINGS +** at the bottom to reach **Buttons**, which cycles through Mute, Echo throws, Spring throws and Lock. Mute now toggles the dedicated whole-voice audio Mute, preserving the voice's rhythm lane switches and level. Mute and Lock act once on a press. Throws stay active while the controller sends a held nonzero value and release on zero. The encoder switch retains filter selection. Releasing a throw still works if the encoder state changes while held. Changing modes releases active throws.
 
-Choose **Bitstream 3X Port 1** under Input. The choice is remembered. Show the MIDI mapping panel to learn other controls: Map on, pick a control, then move it. Mapping a Voice A control assigns B–H on the next seven CCs. Clear removes the selected mapping; Clear all removes added mappings. The built-in mapping also remains active.
+Choose **Bitstream 3X Port 1** under Input in Settings. The choice is remembered. In the same drawer, use Map to learn other controls: Map on, pick a control, then move it. Mapping a Voice A control assigns B–H on the next seven CCs. Clear removes the selected mapping; Clear all removes added mappings. The built-in mapping also remains active.
+
+Use each voice's on-screen **Solo** button to solo it. Several solos combine and Mute takes priority. The built-in Buttons modes listed here do not assign a hardware Solo action. The shared FX Return dials/pad are separate from the hardware knob rows' per-voice Echo/Spring sends.
 
 Transport, encoder, joystick, footswitch and actual momentary release values still require physical hardware verification. The MIDI light reports incoming traffic.

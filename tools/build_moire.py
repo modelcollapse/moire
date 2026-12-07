@@ -31,7 +31,7 @@ SAMPLES={'A':'Chord Wave 5.wav','B':'Chord Deeper 6.wav','C':'Chord Synthgaze 1.
 old=[i for i in B if str(i).startswith('fx_')]
 p['boxes']=[b for b in p['boxes'] if b['box']['id'] not in old]
 p['lines']=[l for l in p['lines'] if l['patchline']['source'][0] not in old and l['patchline']['destination'][0] not in old]
-lb=obj('loadbang',no=1,ot=['bang']); dl=obj('delay 400',ni=2,ot=['bang']); line(lb,0,dl,0)
+lb=obj('loadbang',no=1,ot=['bang']); dl=obj('delay 400',ni=2,ot=['bang'])
 # ---------- 2. H lane (never wired in 2020) ----------
 rc=obj('receive mCount',ni=0,ot=['']); hmod=obj('% 7',ni=2,ot=['int']); hsel=obj('sel 0',ni=2,no=2,ot=['bang','']); hgate=obj('gate',ni=2,ot=['']); hsend=obj('send H',no=0)
 line(rc,0,hmod,0); line(hmod,0,hsel,0); line(hsel,0,hgate,1); line(hgate,0,hsend,0)
@@ -70,7 +70,8 @@ def modfor(num):
             t=(B.get(d_[0]) or {}).get('text','')
             if t.startswith('%'): return d_[0]
     return None
-SH=136   # sample controls, lock, and separate momentary echo/spring throws
+TRACK_ROW=26   # dedicated audio Mute/Solo, independent of the rhythm lanes
+SH=136+TRACK_ROW   # sample controls, lock, throws, and the dedicated mixer row
 W=1056; CW=128; PT=72; PBODY=PT+26; PH=42; MXT=PBODY+PH+8; top=MXT+26   # Patterns section sits under the header, above the mixer
 # header
 panel([8,8,W-16,56],[0.17,0.17,0.18,1])
@@ -113,6 +114,8 @@ for l in p['lines']:
         s_[1]=1
 TB=dict(bgcolor=[1,1,1,1],bgoncolor=[0,0,0,1],textcolor=[0,0,0,1],textoncolor=[1,1,1,1],border=1.0,bordercolor=[0,0,0,1],
         borderoncolor=[0,0,0,1],rounded=0.0,usegradient=0,usebgoncolor=1,legacytextcolor=1,fontname='Helvetica')
+MIXER=obj('js moire.mixer.js',ni=1,no=0,varname='mixer_control')
+_mxr=obj('receive moire_mixer',ni=0,ot=['']); line(_mxr,0,MIXER,0)
 def cycler(v,name,labels,pres,tip,default=0):
     # a button that steps through choices; a hidden number (varname) holds the choice so presets keep it
     b=obj(labels[default],None,1,3,['','','int'],cls='textbutton',pres=pres,mode=0,annotation=tip,fontsize=LAB,**TB)
@@ -185,16 +188,25 @@ def STRIP(v,g,d,typesel,chsrc,stsel):
         line(src,0,dif,0); line(half,0,dif,1); line(dif,0,md,0); line(mline,0,md,1); line(half,0,sm1,0); line(md,0,sm1,1)
         line(sm1,0,out_,0); line(side,0,out_,1)
         trim=obj('*~ 1.',ni=2,ot=['signal']); line(out_,0,trim,0); line(wtr,0,trim,1); SRC.append(trim)
+    aud=obj(f'receive audibility_{v}',ni=0,ot=['']); apk=obj('pack f 10',ni=2,ot=['']); aln=obj('line~ 1.',ni=2,no=2,ot=['signal','bang'],varname=f'{v}_audibility_ramp')
+    line(aud,0,apk,0); line(apk,0,aln,0)
     for ch in (0,1):
         a=obj('biquad~',ni=6,ot=['signal'])
         for o in range(5): line(fc,o,a,o+1)
         pan=obj('*~',ni=2,ot=['signal'])
         line(SRC[ch],0,a,0)
-        line(a,0,pan,0); line(sm[ch],0,pan,1); line(pan,0,g,ch); line(g,ch,outs[ch][0],outs[ch][1])
+        gate=obj('*~',ni=2,ot=['signal'],varname=f'{v}_audibility_{"LR"[ch]}')
+        line(a,0,pan,0); line(sm[ch],0,pan,1); line(pan,0,gate,0); line(aln,0,gate,1); line(gate,0,g,ch); line(g,ch,outs[ch][0],outs[ch][1])
         stm=obj(f'send~ stem_{v}{"LR"[ch]}',ni=1,no=0); line(g,ch,stm,0)   # for multitrack recording
         for k_,bus in ((2,'moire_fx'),(3,'moire_sp')):
             snd=obj('*~',ni=2,ot=['signal']); sd=obj(f'send~ {bus}{"LR"[ch]}',ni=1,no=0)
             line(g,ch,snd,0); line(sm[k_],0,snd,1); line(snd,0,sd,0)
+# Global returns are neutral at 1. Both channels share a smoothed coefficient;
+# feedback and tails keep processing upstream when their return is turned down.
+RETURN_INPUTS={}; RETURN_SIGNALS={}
+for fx in ('Echo','Spring'):
+    rp=obj('pack f 10',ni=2,ot=['']); rl=obj('line~ 1.',ni=2,no=2,ot=['signal','bang'],varname=f'{fx}_return_ramp')
+    line(rp,0,rl,0); RETURN_INPUTS[fx]=rp; RETURN_SIGNALS[fx]=rl
 # ---------- echo: ping-pong, tempo synced (1/8, dotted 1/8, 1/4), darkens as it repeats ----------
 pk_=obj('pak 111. 0.75',ni=2,ot=['']); dt=obj('expr 60000./$f1*$f2',ni=2); line('obj-141',0,pk_,0); line(pk_,0,dt,0)
 ECHO=[]
@@ -202,8 +214,9 @@ for ch in (0,1):
     rv=obj(f'receive~ moire_fx{"LR"[ch]}',ni=1,ot=['signal']); ad=obj('+~',ni=2,ot=['signal'])
     ti=obj('tapin~ 3000',ni=2,ot=['tapconnect']); to=obj('tapout~ 405',ni=1,ot=['signal'])
     op=obj('onepole~ 2500',ni=2,ot=['signal']); fb=obj('*~ 0.45',ni=2,ot=['signal']); out=obj(f'send~ bryan_bus{"LR"[ch]}',ni=1,no=0)
-    line(rv,0,ad,0); line(ad,0,ti,0); line(ti,0,to,0); line(dt,0,to,0); line(to,0,op,0); line(op,0,fb,0); line(to,0,out,0)
-    _se=obj(f'send~ stem_echo{"LR"[ch]}',ni=1,no=0); line(to,0,_se,0)
+    wet=obj('*~',ni=2,ot=['signal'],varname=f'Echo_return_{"LR"[ch]}'); line(to,0,wet,0); line(RETURN_SIGNALS['Echo'],0,wet,1)
+    line(rv,0,ad,0); line(ad,0,ti,0); line(ti,0,to,0); line(dt,0,to,0); line(to,0,op,0); line(op,0,fb,0); line(wet,0,out,0)
+    _se=obj(f'send~ stem_echo{"LR"[ch]}',ni=1,no=0); line(wet,0,_se,0)
     ECHO.append((ad,fb))
 line(ECHO[0][1],0,ECHO[1][0],1); line(ECHO[1][1],0,ECHO[0][0],1)   # ping-pong: each side feeds the other
 # ---------- spring: dispersive allpass "drip", then a short comb tank, band-limited like a real tank ----------
@@ -219,8 +232,9 @@ for ch in (0,1):
         cb=obj(f'comb~ 60 {cd} 0. 1. 0.84',ni=5,ot=['signal']); line(prev,0,cb,0)
         sm_=obj('*~ 0.25',ni=2,ot=['signal']); line(cb,0,sm_,0); line(sm_,0,mix,0)
     a2=obj('allpass~ 20 5.1 0.6',ni=3,ot=['signal']); tone=obj('onepole~ 3800',ni=2,ot=['signal']); out=obj(f'send~ bryan_bus{"LR"[ch]}',ni=1,no=0)
-    line(mix,0,a2,0); line(a2,0,tone,0); line(tone,0,out,0)
-    _ss=obj(f'send~ stem_spring{"LR"[ch]}',ni=1,no=0); line(tone,0,_ss,0)
+    wet=obj('*~',ni=2,ot=['signal'],varname=f'Spring_return_{"LR"[ch]}'); line(tone,0,wet,0); line(RETURN_SIGNALS['Spring'],0,wet,1)
+    line(mix,0,a2,0); line(a2,0,tone,0); line(wet,0,out,0)
+    _ss=obj(f'send~ stem_spring{"LR"[ch]}',ni=1,no=0); line(wet,0,_ss,0)
 for k,v in enumerate('ABCDEFGH'):
     x=8+k*CW; px=x+8; inner=CW-16
     panel([x+2,top,CW-4,444+SH],[0.235,0.24,0.25,1] if k%2==0 else [0.215,0.22,0.235,1])
@@ -231,8 +245,8 @@ for k,v in enumerate('ABCDEFGH'):
     _vu=obj(None,ni=1,no=4,ot=['bang','bang','',''],cls='ubutton',pres=[x+CW-54,top+5,22,22],handoff='',annotation=f'Voice {v} die: a new sound for this voice only, from any kit (hats stay hats, kicks stay kicks). Nothing else changes.')
     _vm=obj(f'voice {v}',ni=2,ot=[''],cls='message'); line(_vu,0,_vm,0); line(_vm,0,'VDICE',0)
     # the dropfile sits on top for drags but ignores clicks, so a click reaches the sample button underneath
-    dz=obj(None,ni=1,no=2,ot=['',''],cls='dropfile',pres=[px,top+32,inner,22],border=0,ignoreclick=1,types=['WAVE','AIFF'])
-    name=obj('choose…',None,1,3,['','','int'],cls='textbutton',pres=[px,top+32,inner,22],mode=0,
+    dz=obj(None,ni=1,no=2,ot=['',''],cls='dropfile',pres=[px,top+32,inner-40,22],border=0,ignoreclick=1,types=['WAVE','AIFF'])
+    name=obj('choose…',None,1,3,['','','int'],cls='textbutton',pres=[px,top+32,inner-40,22],mode=0,
              annotation=f'Voice {v} sample: click to choose a file, or drop one here.',
              bgcolor=[1,1,1,1],bgoncolor=[0,0,0,1],textcolor=[0,0,0,1],textoncolor=[1,1,1,1],border=1.0,
              bordercolor=[0,0,0,1],borderoncolor=[0,0,0,1],rounded=0.0,usegradient=0,usebgoncolor=1,legacytextcolor=1,fontsize=LAB)
@@ -240,12 +254,13 @@ for k,v in enumerate('ABCDEFGH'):
     js=obj(f'js moire.name.js {v}',ni=1,no=3,ot=['','',''])
     bt_=obj('t b',ot=['bang']); ld=obj('loaded',ni=2,ot=[''],cls='message'); line(bufs['sample'+v],0,bt_,0); line(bufs['sample'+v],1,bt_,0); line(bt_,0,ld,0); line(ld,0,js,0)
     pt=obj(f'pattr sample{v}',ni=2,no=3,ot=['','',''])   # presets store which file is loaded
+    clear_button=obj('Clear',None,1,3,['','','int'],cls='textbutton',pres=[px+inner-36,top+32,36,22],mode=0,
+                     varname=f'{v}_ClearSample',annotation=f'Clear sample from voice {v}. The file on disk and this voice\'s rhythm, levels and effects stay.',fontsize=LAB,**TB)
+    clear_value=obj('0',ni=2,ot=[''],cls='message'); line(clear_button,0,clear_value,0); line(clear_value,0,pt,0)
+    line(find('autopattr')[0],1,clear_button,0)   # action buttons must never fire when a kit is recalled
     drs=obj(f'receive dice_sample_{v}',ni=0,ot=['']); line(drs,0,pt,0)   # the dice hands each voice a sample from any kit
     line(dz,0,pt,0); line(od,0,pt,0); line(pt,0,js,0); line(js,1,bufs['sample'+v],0); line(js,0,name,0)
-    _rc=obj('receive moire_clear',ni=0,ot=['']); _t3=obj('t b b b',ni=1,no=3,ot=['bang','bang','bang']); line(_rc,0,_t3,0)
-    _c1=obj('clear',ni=2,ot=[''],cls='message'); line(_t3,0,_c1,0); line(_c1,0,bufs['sample'+v],0)
-    _c2=obj('text choose…',ni=2,ot=[''],cls='message'); line(_t3,1,_c2,0); line(_c2,0,name,0)
-    _c3=obj('set 0',ni=2,ot=[''],cls='message'); line(_t3,2,_c3,0); line(_c3,0,pt,0)
+    _rc=obj('receive moire_clear',ni=0,ot=['']); line(_rc,0,clear_value,0)   # Reset uses the same authoritative numeric-empty path
     g=gain[f'live.gain~[{k+1}]']; B[g]['showname']=0; B[g]['shownumber']=0; place(g,[px+24,top+64,64,112]); B[g]['presentation']=0   # the fader works hidden; wide meters + a level slider are shown instead
     B[g]['annotation']=f'Voice {v} level (BitStream slider {k+1}).'
     for ch,mx in ((0,px+22),(1,px+46)):    # wide post-fader meters
@@ -255,6 +270,13 @@ for k,v in enumerate('ABCDEFGH'):
     LV[v]=obj(None,None,1,2,['','float'],cls='live.slider',pres=[px+72,top+64,20,112],varname=f'{v}_Level',showname=0,shownumber=0,
               parameter_enable=1,annotation=f'Voice {v} level (BitStream slider {k+1}).',saved_attribute_attributes={'valueof':lva})
     line(LV[v],0,g,0)
+    for suffix,label,xoff in (('AudioMute','Mute',0),('Solo','Solo',58)):
+        button=obj(None,None,1,3,['','','int'],cls='textbutton')
+        text_toggle(button,'MUTED' if suffix=='AudioMute' else 'SOLO ON',label,[px+xoff,top+180,54,22],f'{v}_{suffix}',
+                    f'Voice {v} audio {label.lower()}: independent of its rhythm and level. Mute takes priority over Solo; multiple Solo voices combine.')
+        [x_['box'].update(fontsize=LAB) for x_ in front if x_['box']['id']==button]
+        changed=obj('changed',ni=2,ot=[''],cls='message'); line(button,0,changed,0); line(changed,0,MIXER,0)
+        zero=obj('0',ni=2,ot=[''],cls='message'); line(dl,0,zero,0); line(zero,0,button,0)
     KN=[('Filter',0.,1.,1.,f'Voice {v} filter cutoff. BitStream knob row 1.'),
         ('Res',0.,1.,0.,f'Voice {v} filter resonance. BitStream knob row 2.'),
         ('Echo',0.,1.,0.,f'Voice {v} send to the tempo echo. BitStream knob row 3.'),
@@ -266,7 +288,7 @@ for k,v in enumerate('ABCDEFGH'):
         ('Chance',0.,1.,1.,f'Voice {v} chance: how often a hit really plays. 1 = always, 0.5 = about half the time.')]
     dials={}
     for i,(nm,lo,hi,init,tip) in enumerate(KN):
-        dx=px+(i%2)*56; yy=top+186+(i//2)*40; r_=[dx+17,yy,22,22]   # rows under the fader: Filter Res / Echo Spring (BitStream rows 1-4) / Pan Pitch
+        dx=px+(i%2)*56; yy=top+186+TRACK_ROW+(i//2)*40; r_=[dx+17,yy,22,22]   # rows under Mute/Solo: Filter Res / Echo Spring / Pan Pitch
         va={'parameter_longname':f'Moire {v} {nm}','parameter_shortname':nm,'parameter_type':0,'parameter_mmin':lo,'parameter_mmax':hi,
             'parameter_unitstyle':1,'parameter_initial_enable':1,'parameter_initial':[init]}
         if nm=='Pitch': va.update(parameter_steps=25)
@@ -279,14 +301,14 @@ for k,v in enumerate('ABCDEFGH'):
     line(dials['Chance'],0,CHN[v],1)
     for nm_,val_ in (('Start','0.'),('Length','1.'),('Chance','1.')):
         m_=obj(val_,ni=2,ot=[''],cls='message'); line(dl,0,m_,0); line(m_,0,dials[nm_],0)
-    cycler(v,f'{v}_Reverse',['Fwd','Rev'],[px+62,top+346,44,22],f'Voice {v} direction: Fwd plays the sample forward, Rev plays it backwards (from the end of the Start/Length part).')
-    _lk=obj('Lock',None,1,3,['','','int'],cls='textbutton',pres=[px,top+386,inner,22])
-    text_toggle(_lk,'Locked','Lock',[px,top+386,inner,22],f'{v} Lock',f'Voice {v} lock: the dice (big and small) leave this voice sound and settings alone.')
+    cycler(v,f'{v}_Reverse',['Fwd','Rev'],[px+62,top+346+TRACK_ROW,44,22],f'Voice {v} direction: Fwd plays the sample forward, Rev plays it backwards (from the end of the Start/Length part).')
+    _lk=obj('Lock',None,1,3,['','','int'],cls='textbutton',pres=[px,top+386+TRACK_ROW,inner,22])
+    text_toggle(_lk,'Locked','Lock',[px,top+386+TRACK_ROW,inner,22],f'{v} Lock',f'Voice {v} lock: the dice (big and small) leave this voice sound and settings alone.')
     [x_['box'].update(fontsize=LAB) for x_ in front if x_['box']['id']==_lk]
     for fx,tx_ in (('echo',px),('spring',px+58)):
-        th=obj('Echo ↗' if fx=='echo' else 'Spring ↗',None,1,3,['','','int'],cls='textbutton',pres=[tx_,top+414,54,22],mode=1,fontsize=LAB,ignoreclick=1,
+        th=obj('Echo ↗' if fx=='echo' else 'Spring ↗',None,1,3,['','','int'],cls='textbutton',pres=[tx_,top+414+TRACK_ROW,54,22],mode=1,fontsize=LAB,ignoreclick=1,
                texton='Echo ↗' if fx=='echo' else 'Spring ↗',annotation=f'Voice {v}: hold to throw into {fx}; release restores the send knob. The effect tail keeps ringing.',**TB)
-        ub=obj(None,ni=1,no=4,ot=['bang','bang','',''],cls='ubutton',pres=[tx_,top+414,54,22],handoff='')
+        ub=obj(None,ni=1,no=4,ot=['bang','bang','',''],cls='ubutton',pres=[tx_,top+414+TRACK_ROW,54,22],handoff='')
         for out_,down_ in ((0,0),(1,1)):
             tm=obj(f'hold {v} {fx} {down_}',ni=2,ot=[''],cls='message'); line(ub,out_,tm,0); line(tm,0,'PERF',0)
         tr_=obj(f'receive throw_{fx}_{v}',ni=0,ot=['']); set_=obj('prepend set',ot=['']); line(tr_,0,set_,0); line(set_,0,th,0)
@@ -303,7 +325,7 @@ for k,v in enumerate('ABCDEFGH'):
             X,Y,Wd,H=[round(q*1.25) for q in (px,y+26,inner,8)]
             fill=obj(None,ni=1,no=0,cls='panel',pres=[px,y+26,1,8],bgcolor=[0,0,0,1],rounded=0,border=0,ignoreclick=1)
             obj(None,ni=1,no=0,cls='panel',pres=[px,y+26,inner,8],bgcolor=[1,1,1,0],rounded=0,border=1,bordercolor=[0,0,0,1],ignoreclick=1,keepcolor=1)
-            ex=obj(f'expr max(1\\,($i1+1.)/max(1\\,$i2)*{Wd})',ni=2,ot=['']); line(m,0,ex,0); line(num,0,ex,1)
+            ex=obj(f'expr max(1\\,min({Wd}\\,($i1+1.)/max(1\\,$i2)*{Wd}))',ni=2,ot=['']); line(m,0,ex,0); line(num,0,ex,1)
             _bn=f'bar_{fill}'; [x_['box'].update(varname=_bn) for x_ in front if x_['box']['id']==fill]
             mv=obj(f'prepend bar {_bn}',ot=['']); sl_=obj('send moire_layout',ni=1,no=0); line(ex,0,mv,0); line(mv,0,sl_,0)
             y+=36
@@ -349,10 +371,21 @@ LFOT.append(('Echo_time','Echo time',0,2,1))
 LFOT.append(('Swing','Swing',50,75,1))
 NLFO=8
 for i_ in range(NLFO): LFOT.append((f'lfo_depth{i_+1}',f'LFO {i_+1} Depth',0.,1.,0)); LFOT.append((f'lfo_rate{i_+1}',f'LFO {i_+1} Speed',0,7,1))
-# ---------- MIDI: input choice in the bar (always visible), map mode in the fold ----------
-MY=top+466+SH; MBODY=MY+26; MH=30
+# Always append new targets after every legacy entry: saved target-menu indices stay valid.
+LFOT.extend([('Echo_Return','Echo Return',0.,1.,0),('Spring_Return','Spring Return',0.,1.,0)])
+# ---------- section geometry (unscaled; all folding bodies open) ----------
+MIX_END=top+466+SH
+SPY=MIX_END; SPBODY=SPY+26; SPH=280
+FXY=SPBODY+SPH+8; FXBODY=FXY+26; FXH=280
+LY=FXBODY+FXH+8; LBODY=LY+26; LH=4*26+4   # eight LFOs: two columns, four rows
+gy=LY+26+LH+8
+SY=gy+28+156+8; SBODY=SY+26; SETTINGS_H=56
+# ---------- MIDI: all configuration lives in the bottom Settings fold ----------
+MY=SBODY; MBODY=MY+26
+panel([8,SY,W-16,26],[0.2,0.205,0.22,1])
+mt_=obj('⚙ SETTINGS +',None,1,3,['','','int'],cls='textbutton',pres=[16,SY+2,160,22],mode=0,
+        annotation='Expand Settings: MIDI input, controller button mode and MIDI mappings.',fontsize=LAB,**TB)
 lab([16,MY+4,60,18],'MIDI',BODY,1)
-mt_=obj('Hide',None,1,3,['','','int'],cls='textbutton',pres=[88,MY+2,56,22],mode=0,annotation='Show or hide map mode.',fontsize=LAB,**TB)
 lab([156,MY+5,40,16],'Input',LAB,0,True)
 mim=obj(None,None,1,3,['int','',''],cls='umenu',pres=[196,MY+2,260,22],items=['Choose MIDI input…'],fontname='Helvetica',fontsize=LAB,
         bgcolor=[1,1,1,1],textcolor=[0,0,0,1],color=[0,0,0,1],annotation='MIDI input: pick your BitStream (or any controller). Moiré remembers it.')
@@ -387,18 +420,48 @@ for b_,m_ in ((mcl,'clear'),(mca,'clearall')):
     mm_=obj(m_,ni=2,ot=[''],cls='message'); line(b_,0,mm_,0); line(mm_,0,mj,0)
 mlc=obj('ctlin',ni=1,no=3,ot=['int','int','int']); mpk=obj('pack 0 0 0',ni=3,ot=['']); mpc=obj('prepend cc',ot=[''])
 line(mlc,2,mpk,2); line(mlc,1,mpk,1); line(mlc,0,mpk,0); line(mpk,0,mpc,0); line(mpc,0,mj,0)
-LY=MY+26+MH+8; LBODY=LY+26; LH=4*26+4   # eight LFOs: two columns, four rows
 lab([16,LY+4,60,18],'LFOs',BODY,1)
 lt=obj('Hide',None,1,3,['','','int'],cls='textbutton',pres=[88,LY+2,56,22],mode=0,annotation='Show or hide the eight LFOs.',fontsize=LAB,**TB)
-LAYARGS=[('pat',PBODY,PH),('mix',top,MY-8-top),('midi',MBODY,MH),('lfo',LBODY,LH)]
+LAYARGS=[('pat',PBODY,PH),('mix',top,MIX_END-8-top),('spatial',SPBODY,SPH),('fx',FXBODY,FXH),('lfo',LBODY,LH)]
 lay=obj('js moire.layout.js LAYOUT_ARGS',ni=1,no=1,ot=['']); _rl=obj('receive moire_layout',ni=0,ot=['']); line(_rl,0,lay,0)
-lrt=obj('route lfo steps midi pat mix',ni=6,no=6,ot=['','','','','','']); line(lay,0,lrt,0)
-def fold_button(btn,name,outlet_idx):
+lrt=obj('route lfo steps settings pat mix spatial fx',ni=8,no=8,ot=['']*8); line(lay,0,lrt,0)
+def fold_button(btn,name,outlet_idx,labels=('text Show','text Hide')):
     tb_=obj(f'toggle {name}',ni=2,ot=[''],cls='message'); line(btn,0,tb_,0); line(tb_,0,lay,0)
     sl_=obj('sel 0 1',ni=3,no=3,ot=['bang','bang','']); line(lrt,outlet_idx,sl_,0)
-    for i_,t_ in enumerate(['text Show','text Hide']):
+    for i_,t_ in enumerate(labels):
         m_=obj(t_,ni=2,ot=[''],cls='message'); line(sl_,i_,m_,0); line(m_,0,btn,0)
-fold_button(lt,'lfo',0); fold_button(mt_,'midi',2)
+fold_button(lt,'lfo',0); fold_button(mt_,'settings',2,('text "⚙ SETTINGS +"','text "⚙ SETTINGS −"'))
+# Spatial is a second view of the existing mixer, with no additional audio path.
+panel([8,SPY,W-16,26],[0.2,0.205,0.22,1])
+lab([16,SPY+4,70,18],'Spatial',BODY,1)
+spb=obj('Hide',None,1,3,['','','int'],cls='textbutton',pres=[88,SPY+2,56,22],mode=0,
+        varname='spatial_button',annotation='Show or hide the eight-source stereo pan and level field.',fontsize=LAB,**TB)
+line(find('autopattr')[0],1,spb,0)
+fold_button(spb,'spatial',5)
+spview=obj(None,None,1,1,[''],cls='jsui',pres=[16,SPBODY+2,W-32,SPH-4],filename='moire.spatial.js',parameter_enable=0,border=0,
+        varname='spatial_view',annotation='Drag A–H: left/right is stereo pan, up/down is level. Tabs select overlapping voices. Reads the existing mixer; LFO assignments stay active.')
+spctl=obj('js moire.spatial.control.js',ni=1,no=2,ot=['',''],varname='spatial_control')
+line(spview,0,spctl,0); line(spctl,0,spview,0)
+spvis=obj('prepend visible',ot=['']); line(lrt,5,spvis,0); line(spvis,0,spctl,0)
+# Global echo/spring returns, with the reused full-mix XY view below the native controls.
+panel([8,FXY,W-16,26],[0.2,0.205,0.22,1])
+lab([16,FXY+4,70,18],'FX',BODY,1)
+fxbutton=obj('Hide',None,1,3,['','','int'],cls='textbutton',pres=[88,FXY+2,56,22],mode=0,
+             varname='fxpad_button',annotation='Show or hide the whole-mix Echo and Spring return field.',fontsize=LAB,**TB)
+line(find('autopattr')[0],1,fxbutton,0)
+fold_button(fxbutton,'fx',6)
+for fx,xoff in (('Echo',16),('Spring',200)):
+    lab([xoff,FXBODY+5,100,16],fx+' Return',LAB,0,True)
+    va={'parameter_longname':'Moire '+fx+' Return','parameter_shortname':fx+' Return','parameter_type':0,'parameter_mmin':0.,'parameter_mmax':1.,'parameter_unitstyle':1,'parameter_initial_enable':1,'parameter_initial':[1.]}
+    dial=obj(None,None,1,2,['','float'],cls='live.dial',pres=[xoff+108,FXBODY+2,22,22],varname=fx+'_Return',showname=0,shownumber=0,
+             parameter_enable=1,annotation='Whole-mix '+fx+' wet return level. 1 keeps the original effect level; 0 hides its return while the effect continues.',saved_attribute_attributes={'valueof':va})
+    line(dial,0,RETURN_INPUTS[fx],0)
+    one_=obj('1.',ni=2,ot=[''],cls='message'); line(dl,0,one_,0); line(one_,0,dial,0)
+fxview=obj(None,None,1,1,[''],cls='jsui',pres=[16,FXBODY+32,W-32,244],filename='moire.fxpad.js',parameter_enable=0,border=0,
+           varname='fxpad_view',annotation='Whole mix: X is Echo Return, Y is Spring Return. Drag edits the existing native controls; LFO routes stay active.')
+fxctl=obj('js moire.fxpad.control.js',ni=1,no=2,ot=['',''],varname='fxpad_control')
+line(fxview,0,fxctl,0); line(fxctl,0,fxview,0)
+fxvis=obj('prepend visible',ot=['']); line(lrt,6,fxvis,0); line(fxvis,0,fxctl,0)
 # ---------- Patterns: the rhythm (every voice's numbers and the E / F steps) saved apart from kits ----------
 panel([8,PT,W-16,26],[0.2,0.205,0.22,1])
 lab([16,PT+4,70,18],'Patterns',BODY,1)
@@ -431,8 +494,13 @@ for pl_ in p['lines']:
 _troute=obj('route '+' '.join('ABCDEFGH'),ni=9,no=9,ot=['']*9); line(_trim,0,_troute,0)
 for i_,mid in enumerate(('obj-15','obj-237','obj-254','obj-342','obj-364','obj-554','obj-33','obj-70')): line(_troute,i_,mid,0)
 PATSUB=obj('names',ni=2,ot=[''],cls='message'); psd=obj('delay 300',ni=2,ot=['bang']); line(lb,0,psd,0); line(psd,0,PATSUB,0); line(PATSUB,0,pjs,0)
-lhd=obj('delay 600',ni=2,ot=['bang']); lhm=obj('hide lfo',ni=2,ot=[''],cls='message'); line(lb,0,lhd,0); line(lhd,0,lhm,0); line(lhm,0,lay,0); mhm=obj('hide midi',ni=2,ot=[''],cls='message'); line(lhd,0,mhm,0); line(mhm,0,lay,0)   # LFOs start folded
+lhd=obj('delay 600',ni=2,ot=['bang']); lhm=obj('hide lfo',ni=2,ot=[''],cls='message'); line(lb,0,lhd,0); line(lhd,0,lhm,0); line(lhm,0,lay,0); mhm=obj('hide settings',ni=2,ot=[''],cls='message'); line(lhd,0,mhm,0); line(mhm,0,lay,0)   # LFOs and Settings start folded
 lfo=obj('js moire.lfo.js 8',ni=1,no=1,ot=[''])
+_lfor=obj('receive moire_lfo',ni=0,ot=['']); line(_lfor,0,lfo,0)
+line(spctl,1,lfo,0)   # explicit spatial gestures update captured centres, preserving LFO routes
+line(fxctl,1,lfo,0)
+spclosed=obj('hide spatial',ni=2,ot=[''],cls='message'); line(lhd,0,spclosed,0); line(spclosed,0,lay,0)
+fxclosed=obj('hide fx',ni=2,ot=[''],cls='message'); line(lhd,0,fxclosed,0); line(fxclosed,0,lay,0)
 LFOIND=[]; LFODEP=[]
 lbp=obj('prepend bpm',ot=['']); line('obj-141',0,lbp,0); line(lbp,0,lfo,0)
 lrg=obj('loadbang',no=1,ot=['bang'])
@@ -468,14 +536,14 @@ for i_,(fill_,IX,IY,IW,IH) in enumerate(LFOIND):
     _bn=f'bar_{fill_}'; [x_['box'].update(varname=_bn) for x_ in front if x_['box']['id']==fill_]
     ex_=obj(f'expr max(1\\,$f1*{IW})',ni=1,ot=['']); mv_=obj(f'prepend bar {_bn}',ot=['']); _sl=obj('send moire_layout',ni=1,no=0); line(mv_,0,_sl,0)
     line(lsp,i_,ex_,0); line(ex_,0,mv_,0)
-gy=LY+26+LH+8; P0=48; PITCH=31
+P0=48; PITCH=31
 panel([8,gy,W-16,26],[0.2,0.205,0.22,1])   # header only, so a folded step view lets the window shrink
 lab([16,gy+4,60,18],'Steps',BODY,1)
 st_=obj('Hide',None,1,3,['','','int'],cls='textbutton',pres=[88,gy+2,56,22],mode=0,annotation='Show or hide the step view.',fontsize=LAB,**TB)
-fold_button(st_,'steps',1); LAYARGS.append(('steps',gy+28,156))
+fold_button(st_,'steps',1); LAYARGS.extend([('steps',gy+28,156),('settings',SBODY,SETTINGS_H)])
 # one view for all eight voices (moire.grid.js): what each voice played in the last 32 steps; E and F are clickable
 GH=150
-_sp=lab([16,gy+30+GH+36,4,4],' ',LAB)   # breathing room under the step view when you scroll to the bottom
+_sp=lab([16,SBODY+SETTINGS_H+24,4,4],' ',LAB)   # breathing room under Settings when you scroll to the bottom
 grid=obj(None,None,1,1,[''],cls='jsui',pres=[16,gy+30,W-32,GH],filename='moire.grid.js',parameter_enable=0,border=0,
          annotation='Every voice, last 32 steps. Red frame = now. A–D, G, H: black = played. E and F: black = will play; click a step to turn it on or off, shift-click = last step, alt-click = first step.')
 rcg=obj('receive mCount',ni=0,ot=['']); pc=obj('prepend count',ot=['']); line(rcg,0,pc,0); line(pc,0,grid,0)
@@ -504,16 +572,13 @@ _pat=[f'{v}_{nm}' for v in 'ABCDEFGH' for nm in ('Filter','Res','Echo','Spring',
 [x['box'] for x in front if x['box']['id']==PATSUB][0]['text']='names '+' '.join(_pat)
 
 # ======================= 0.3.0 additions =======================
-# --- limiter: headroom in, -1 dB ceiling, peak readouts ---
+# --- limiter: retain headroom, ceiling and hidden peak diagnostics; Output meters show level ---
 B['lim']=[b['box'] for b in p['boxes'] if b['box']['id']=='lim'][0]
 B['lim']['text']='limi~ 2 @preamp -9. @threshold -1.5 @release 150. @dcblock 1'
-lab([736,14,100,16],'Peak L / R',LAB,0,True)
 hi=None
 pk=[]
 for k in range(2):
     pa=obj('peakamp~ 50',ni=2,ot=['float']); ad=obj('atodb',ot=['']); line('lim',k,pa,0); line(pa,0,ad,0); pk.append(ad)
-pl=obj(None,ni=1,no=2,ot=['','bang'],cls='flonum',pres=[736,32,48,22],ignoreclick=1,format=6,numdecimalplaces=1); line(pk[0],0,pl,0)
-pr_=obj(None,ni=1,no=2,ot=['','bang'],cls='flonum',pres=[788,32,48,22],ignoreclick=1,format=6,numdecimalplaces=1); line(pk[1],0,pr_,0)
 hm=obj('maximum -120.',ni=2,ot=['']); tff=obj('t f f',ni=1,no=2,ot=['float','float'])
 mx=obj('maximum -120.',ni=2,ot=[''])   # the argument matters: an empty right inlet is 0 dB, which pinned Highest at 0.0; line(pk[0],0,mx,0); line(pk[1],0,mx,1); line(pk[1],0,mx,0)
 hv=obj(None,ni=1,no=2,ot=['','bang'],cls='flonum',ignoreclick=1,format=6,numdecimalplaces=1); line(mx,0,hm,0); line(hm,0,tff,0); line(tff,1,hv,0); line(tff,0,hm,1)
@@ -698,7 +763,7 @@ def rule(r):
     i=nid(); back.insert(0,{'box':{'id':i,'maxclass':'panel','numinlets':1,'numoutlets':0,'patching_rect':[2000+r[0],2000+r[1],r[2],r[3]],'presentation':1,'presentation_rect':r,'bgcolor':INK,'border':0,'rounded':0,'background':1}})
 rule([8,66,W-16,2])
 for k in range(1,8): rule([8+k*CW,top+4,1,446+SH])
-rule([8,MXT-6,W-16,2]); rule([8,gy-6,W-16,2]); rule([8,LY-6,W-16,2]); rule([8,MY-6,W-16,2])
+rule([8,MXT-6,W-16,2]); rule([8,SPY-6,W-16,2]); rule([8,FXY-6,W-16,2]); rule([8,gy-6,W-16,2]); rule([8,LY-6,W-16,2]); rule([8,SY-6,W-16,2])
 
 if os.environ.get('MOIRE_DEBUG'):
     dbr=obj('delay 1500',ni=2,ot=['bang']); dbm=obj('recall 1',ni=2,ot=[''],cls='message'); line(lb,0,dbr,0); line(dbr,0,dbm,0); line(dbm,0,brain['id'],0)
@@ -708,6 +773,10 @@ if os.environ.get('MOIRE_DEBUG'):
         pa=obj('peakamp~ 2000',ni=2,ot=['float']); ad=obj('atodb',ot=['']); pr=obj(f'print DBG_{v_}_player_dB',no=0); line(pid,0,pa,0); line(pa,0,ad,0); line(ad,0,pr,0)
     for v_ in 'EB':
         lvp=obj(f'print DBG_{v_}_level',no=0); line(LV[v_],0,lvp,0)
+# Max can discard this startup clock while the full patch is still loading.
+# Queue its scheduling at low priority, after initialization. Create the helper
+# last so every established object ID, scripting name and layout stays stable.
+startup_defer=obj('deferlow',ni=1,ot=['']); line(lb,0,startup_defer,0); line(startup_defer,0,dl,0)
 for w_ in front:
     if w_['box'].get('text')=='js moire.layout.js LAYOUT_ARGS':
         w_['box']['text']='js moire.layout.js '+' '.join(f'{n} {round(t*1.25)} {round(h*1.25)}' for n,t,h in LAYARGS)
@@ -724,7 +793,7 @@ for coll in (p['boxes'],):   # front and back are already merged into p['boxes']
         if b.get('presentation') and b.get('presentation_rect'): b['presentation_rect']=S(b['presentation_rect'])
         if b.get('presentation') and b.get('fontsize'): b['fontsize']=round(b['fontsize']*K)
         elif b.get('presentation') and b.get('maxclass') in('comment','number','flonum','message','textbutton','live.gain~','preset') and not str(b.get('varname','')).startswith(('dice','vdice')): b['fontsize']=round(12*K)
-p['openinpresentation']=1; p['rect']=[0,0,round((W+16)*K),round((gy+196)*K)]
+p['openinpresentation']=1; p['rect']=[0,0,round((W+16)*K),round((SBODY+SETTINGS_H+40)*K)]
 # voice players: the 2020 patch sent a bare "1" to poly~, which goes to ALL 32 voices at once, so every hit played 32 copies (+30 dB).
 # Now each hit is "note 1" (one free voice), and each voice marks itself busy while playing and free when done.
 for mid in ('obj-15','obj-237','obj-254','obj-342','obj-364','obj-554','obj-33','obj-70'):
@@ -747,6 +816,7 @@ for v_ in 'ABCDEFGH':
     vb('fade','expr min(5.\\,$f1/4.)',1,1,['float']); vb('fadeat','expr max(0.\\,$f1-2.*min(5.\\,$f1/4.))',1,1,['float'])
     vb('envpack','pack f f',2,1,['']); vl('timing',1,'fadeat',0); vl('fadeat',0,'envpack',1); vl('timing',0,'fade',0); vl('fade',0,'envpack',0)
     vb('envmsg','0, 1 $1 1 $2 0 $1',2,1,[''],'message'); vb('env','line~',2,2,['signal','bang']); vl('envpack',0,'envmsg',0); vl('envmsg',0,'env',0)
+    vb('clear-receive',f'receive vclear_{v_}',0,1,['']); vb('clear-release','0 5',2,1,[''],'message'); vl('clear-receive',0,'clear-release',0); vl('clear-release',0,'env',0)
     vb('free','0',2,1,[''],'message'); vb('sleep','mute 1',2,1,[''],'message'); vl('env',1,'free',0); vl('env',1,'sleep',0); vl('free',0,'poly',0); vl('sleep',0,'poly',0)
     for ch in (0,1):
         vb(f'amp{ch}','*~',2,1,['signal']); vb(f'out{ch}',f'out~ {ch+1}',1,0,[])

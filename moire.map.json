@@ -1,0 +1,13 @@
+{
+    "maps": {
+        "ch1cc48": "A_Level",
+        "ch1cc49": "B_Level",
+        "ch1cc50": "C_Level",
+        "ch1cc51": "D_Level",
+        "ch1cc52": "E_Level",
+        "ch1cc53": "F_Level",
+        "ch1cc54": "G_Level",
+        "ch1cc55": "H_Level"
+    },
+    "input": "Bitstream 3X Port 1"
+}

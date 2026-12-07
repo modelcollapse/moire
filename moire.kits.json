@@ -1,0 +1,4273 @@
+{
+ "pattrstorage": {
+  "name": "brain",
+  "slots": {
+   "1": {
+    "id": 1,
+    "name": "808 Dub",
+    "data": {
+     "sampleA": [
+      "media/samples/808 Dub/TR-808 CHH.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/808 Dub/TR-808 Rimshot.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/808 Dub/TR-808 L-Conga-01.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/808 Dub/Dub Chords Cm 115.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/808 Dub/TR-808 Kick-05.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/808 Dub/TR-808 Snare-03.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/808 Dub/TR-808 Clap.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/808 Dub/TR-808 Cowbell.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "2": {
+    "id": 2,
+    "name": "808 Deep",
+    "data": {
+     "sampleA": [
+      "media/samples/808 Deep/TR-808 OHH-02.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/808 Deep/TR-808 Claves.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/808 Deep/TR-808 M-Tom-02.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/808 Deep/Dub Chords Gm 140.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/808 Deep/TR-808 Kick-C-01.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/808 Deep/TR-808 Snare-07.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/808 Deep/TR-808 H-Conga-01.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/808 Deep/TR-808 Maracas.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "3": {
+    "id": 3,
+    "name": "909",
+    "data": {
+     "sampleA": [
+      "media/samples/909/909 Closed Hat.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/909/909 Rim.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/909/909 Low Tom.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/909/Dub Keys C 120.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/909/909 Kick.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/909/909 Snare.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/909/909 Clap.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/909/909 Open Hat.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "4": {
+    "id": 4,
+    "name": "Linn",
+    "data": {
+     "sampleA": [
+      "media/samples/Linn/LINN CLHH.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/Linn/LINN STICK.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/Linn/LINN TOM 2.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/Linn/Dub Chords Bbm 90.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/Linn/LINN KICK.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/Linn/LINN SNARE.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/Linn/LINN CLAP.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/Linn/LINN TAMB.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "5": {
+    "id": 5,
+    "name": "LinnDrum",
+    "data": {
+     "sampleA": [
+      "media/samples/LinnDrum/LinnDrum Hat.aif"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/LinnDrum/LinnDrum Rim.aif"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/LinnDrum/LinnDrum Conga.aif"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/LinnDrum/Dub Chords Gb 90.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/LinnDrum/LinnDrum Kick.aif"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/LinnDrum/LinnDrum Snare.aif"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/LinnDrum/LinnDrum Clap.aif"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/LinnDrum/LinnDrum Cowbell.aif"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "6": {
+    "id": 6,
+    "name": "SP-1200",
+    "data": {
+     "sampleA": [
+      "media/samples/SP-1200/SP CLHH1.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/SP-1200/SP RIM.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/SP-1200/SP CONGA2.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/SP-1200/SP VIBRA.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/SP-1200/SP KICK1.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/SP-1200/SP SNARE2.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/SP-1200/SP OPHH1.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/SP-1200/SP CABASA1.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "7": {
+    "id": 7,
+    "name": "Polyvox",
+    "data": {
+     "sampleA": [
+      "media/samples/Polyvox/Polyvox hat03.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/Polyvox/Polyvox rimshot01.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/Polyvox/Polyvox tom03.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/Polyvox/Polyvox perc05.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/Polyvox/Polyvox bassdrum03.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/Polyvox/Polyvox snare04.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/Polyvox/Polyvox clap02.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/Polyvox/Polyvox perc02.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "8": {
+    "id": 8,
+    "name": "Micro Perc",
+    "data": {
+     "sampleA": [
+      "media/samples/Micro Perc/Micro Perc 03.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/Micro Perc/Micro Perc 11.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/Micro Perc/Micro Perc 17.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/Micro Perc/Micro Perc 25.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/Micro Perc/Micro Perc 00.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/Micro Perc/Micro Perc 06.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/Micro Perc/Micro Perc 40.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/Micro Perc/Micro Perc 55.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "9": {
+    "id": 9,
+    "name": "RY-30",
+    "data": {
+     "sampleA": [
+      "media/samples/RY-30/RY-30 Hat.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/RY-30/RY-30 Rim.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/RY-30/RY-30 Conga.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/RY-30/Dub Chords Bb 115.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/RY-30/RY-30 Kick.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/RY-30/RY-30 Snare.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/RY-30/RY-30 Clap.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/RY-30/RY-30 Shaker.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "10": {
+    "id": 10,
+    "name": "R-5",
+    "data": {
+     "sampleA": [
+      "media/samples/R-5/R-5 Closed Hihat.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/R-5/R-5 Rimshot Snare 1.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/R-5/R-5 Slap High Conga.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/R-5/Dub Chords Bm 140.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/R-5/R-5 Mondo Kick.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/R-5/R-5 Reverb Snare.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/R-5/R-5 808 Hand Clap.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/R-5/R-5 Cowbell.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "11": {
+    "id": 11,
+    "name": "Virus TI",
+    "data": {
+     "sampleA": [
+      "media/samples/Virus TI/Virus hat02.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/Virus TI/Virus perc03.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/Virus TI/Virus perc08.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/Virus TI/Virus perc12.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/Virus TI/Virus bd04.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/Virus TI/Virus snare02.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/Virus TI/Virus clap02.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/Virus TI/Virus shaker01.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "12": {
+    "id": 12,
+    "name": "Nord Modular",
+    "data": {
+     "sampleA": [
+      "media/samples/Nord Modular/NM Hat.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/Nord Modular/NM Perc 05.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/Nord Modular/NM Perc 12.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/Nord Modular/NM Misc 03.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/Nord Modular/NM Kick.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/Nord Modular/NM Snare.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/Nord Modular/NM Perc 20.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/Nord Modular/NM Open Hat.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "13": {
+    "id": 13,
+    "name": "DR-660",
+    "data": {
+     "sampleA": [
+      "media/samples/DR-660/DR-660Hat_C02.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/DR-660/DR-660Perc05.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/DR-660/DR-660Perc20.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/DR-660/DR-660Perc40.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/DR-660/DR-660Kick07.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/DR-660/DR-660Snare10.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/DR-660/DR-660Snare30.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/DR-660/DR-660Hat_O02.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "14": {
+    "id": 14,
+    "name": "Sound Master",
+    "data": {
+     "sampleA": [
+      "media/samples/Sound Master/SM-8 Hat.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/Sound Master/SM-8 Rim 02.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/Sound Master/SM-8 Rim 05.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/Sound Master/Dub Keys E 120.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/Sound Master/SM-8 Kick.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/Sound Master/SM-8 Snare 04.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/Sound Master/SM-8 Snare 09.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/Sound Master/SM-8 Cymbal.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "15": {
+    "id": 15,
+    "name": "DM5",
+    "data": {
+     "sampleA": [
+      "media/samples/DM5/DM5Hat_C02.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/DM5/DM5Rim08.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/DM5/DM5Tom17_M.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/DM5/DM5FX59.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/DM5/DM5Kick66.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/DM5/DM5Snare023.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/DM5/DM5Perc056.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/DM5/DM5Perc081.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "16": {
+    "id": 16,
+    "name": "DR-202",
+    "data": {
+     "sampleA": [
+      "media/samples/DR-202/202hat03.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/DR-202/202per41.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/DR-202/202tom05.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/DR-202/202per55.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/DR-202/202kik03.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/DR-202/202snr15.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/DR-202/202cla02.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/DR-202/202per44.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "17": {
+    "id": 17,
+    "name": "MC-09",
+    "data": {
+     "sampleA": [
+      "media/samples/MC-09/MC09 HatC_03.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/MC-09/MC09 Snare09.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/MC-09/MC09 Kick08.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/MC-09/MC09 HatO_07.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/MC-09/MC09 Kick03.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/MC-09/MC09 Snare02.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/MC-09/MC09 Snare05.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/MC-09/MC09 HatO_02.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "18": {
+    "id": 18,
+    "name": "MC-303 Jungle",
+    "data": {
+     "sampleA": [
+      "media/samples/MC-303 Jungle/MC-303 606ch.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/MC-303 Jungle/MC-303 Tinyrim3.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/MC-303 Jungle/MC-303 Hicongas.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/MC-303 Jungle/MC-303 Mgblip1.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/MC-303 Jungle/MC-303 Cavebd.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/MC-303 Jungle/MC-303 Jnglesd2.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/MC-303 Jungle/MC-303 Slap.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/MC-303 Jungle/MC-303 78cowbel.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "19": {
+    "id": 19,
+    "name": "SR-16 Perc",
+    "data": {
+     "sampleA": [
+      "media/samples/SR-16 Perc/SR-16 ShakerHi.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/SR-16 Perc/SR-16 WoodBlock.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/SR-16 Perc/SR-16 MedTomWet.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/SR-16 Perc/SR-16 Bell tree.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/SR-16 Perc/SR-16 BsDrum.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/SR-16 Perc/SR-16 TightSnare.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/SR-16 Perc/SR-16 Brushhit.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/SR-16 Perc/SR-16 Tamborine.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "20": {
+    "id": 20,
+    "name": "Matrix Tones",
+    "data": {
+     "sampleA": [
+      "media/samples/Matrix Tones/Matrix 000.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/Matrix Tones/Matrix 012.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/Matrix Tones/Matrix 024.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/Matrix Tones/Matrix 033.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/Matrix Tones/Matrix 045.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/Matrix Tones/Matrix 055.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/Matrix Tones/Matrix 068.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/Matrix Tones/Matrix 080.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "21": {
+    "id": 21,
+    "name": "CR-78",
+    "data": {
+     "sampleA": [
+      "media/samples/CR-78/CR-78 HHCLOSE1.WAV"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/CR-78/CR78 RIM.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/CR-78/CR-78 HICONGA.WAV"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/CR-78/Dub Chords Bbm 90.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/CR-78/CR-78 BDRUM1.WAV"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/CR-78/CR-78 SNARE1.WAV"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/CR-78/CR78 PERCLP.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/CR-78/CR-78 TAMB1.WAV"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "22": {
+    "id": 22,
+    "name": "TR-606",
+    "data": {
+     "sampleA": [
+      "media/samples/TR-606/TR-606 606 CH.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/TR-606/TR-606 Tom H.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/TR-606/TR-606 Tom L.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/TR-606/Dub Chords Cm 115.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/TR-606/TR-606 606 BD.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/TR-606/TR-606 606 SD.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/TR-606/TR-606 606 CY.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/TR-606/TR-606 Hat Open.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "23": {
+    "id": 23,
+    "name": "TR-707",
+    "data": {
+     "sampleA": [
+      "media/samples/TR-707/TR-707 707_HHC.WAV"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/TR-707/TR-707 707_RIM.WAV"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/TR-707/TR-707 Tom L.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/TR-707/Dub Chords Gb 90.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/TR-707/TR-707 BDRUM1.WAV"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/TR-707/TR707 SD 1.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/TR-707/TR-707 CLAP.WAV"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/TR-707/TR-707 707_COW.WAV"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "24": {
+    "id": 24,
+    "name": "DMX",
+    "data": {
+     "sampleA": [
+      "media/samples/DMX/DMX HAT1A.WAV"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/DMX/DMX CLIK.WAV"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/DMX/DMX DXTOM.WAV"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/DMX/Dub Chords Gm 140.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/DMX/DMX 21KICK.WAV"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/DMX/DMX SNARE6.WAV"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/DMX/DMX CLAP.WAV"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/DMX/DMX COWBELL.WAV"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "25": {
+    "id": 25,
+    "name": "LM-1",
+    "data": {
+     "sampleA": [
+      "media/samples/LM-1/LM-1 chh.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/LM-1/LM-1 sst.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/LM-1/LM-1 lotom.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/LM-1/Dub Keys C 120.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/LM-1/LM-1 kick1.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/LM-1/LM-1 sd1.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/LM-1/LM-1 clap.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/LM-1/LM-1 ohh.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "26": {
+    "id": 26,
+    "name": "Drumulator",
+    "data": {
+     "sampleA": [
+      "media/samples/Drumulator/Drumulator ROLAND HH.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/Drumulator/Drumulator Claves.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/Drumulator/Drumulator Tom L.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/Drumulator/Dub Chords Bbm 90.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/Drumulator/Drumulator GATE-BD.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/Drumulator/Drumulator GATE-SD.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/Drumulator/Drumulator Clap.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/Drumulator/Drumulator Cowbell.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "27": {
+    "id": 27,
+    "name": "KPR-77",
+    "data": {
+     "sampleA": [
+      "media/samples/KPR-77/KPRCLHH.WAV"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/KPR-77/KPR-77 Tom H.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/KPR-77/KPR-77 Tom L.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/KPR-77/Dub Chords Cm 115.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/KPR-77/KPRKICK.WAV"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/KPR-77/KPRSNARE.WAV"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/KPR-77/KPR-77 Clap.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/KPR-77/KPROPHH.WAV"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "28": {
+    "id": 28,
+    "name": "RZ-1",
+    "data": {
+     "sampleA": [
+      "media/samples/RZ-1/RZ1 CLHH.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/RZ-1/RZ1 RIM.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/RZ-1/RZ1 TOM1.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/RZ-1/Dub Chords Gb 90.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/RZ-1/RZ1 BD.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/RZ-1/RZ1 SD.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/RZ-1/RZ1 CLAP.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/RZ-1/RZ1 OPHH.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "29": {
+    "id": 29,
+    "name": "MPC-60",
+    "data": {
+     "sampleA": [
+      "media/samples/MPC-60/MPC-60 Closed Hat.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/MPC-60/MPC-60 Click.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/MPC-60/MPC-60 Bongo.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/MPC-60/Dub Chords Gm 140.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/MPC-60/MPC-60 Bass.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/MPC-60/MPC-60 Snare 1.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/MPC-60/MPC-60 Clap.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/MPC-60/MPC-60 Open Hat.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "30": {
+    "id": 30,
+    "name": "Drumtraks",
+    "data": {
+     "sampleA": [
+      "media/samples/Drumtraks/Drumtraks closed.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/Drumtraks/Drumtraks rim.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/Drumtraks/Drumtraks TOM1.WAV"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/Drumtraks/Dub Keys C 120.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/Drumtraks/Drumtraks bass.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/Drumtraks/Drumtraks snare.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/Drumtraks/Drumtraks CLAPS.WAV"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/Drumtraks/Drumtraks open.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "31": {
+    "id": 31,
+    "name": "Mini Pops",
+    "data": {
+     "sampleA": [
+      "media/samples/Mini Pops/Mini Pops HHCLOSE1.WAV"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/Mini Pops/Mini Pops pops-rim1.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/Mini Pops/Mini Pops tom1.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/Mini Pops/Dub Chords Bbm 90.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/Mini Pops/Mini Pops bd1.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/Mini Pops/Mini Pops sd1.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/Mini Pops/Mini Pops bd2.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/Mini Pops/Mini Pops HHOPEN1.WAV"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "32": {
+    "id": 32,
+    "name": "TR-626",
+    "data": {
+     "sampleA": [
+      "media/samples/TR-626/TR-626 626 CH.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/TR-626/TR-626 626_rim.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/TR-626/TR-626 626htom1.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/TR-626/Dub Chords Cm 115.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/TR-626/TR-626 626 BD 1.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/TR-626/TR-626 626 SD 1.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/TR-626/TR-626 626_clap.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/TR-626/TR-626 626_ohh.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "33": {
+    "id": 33,
+    "name": "DDM-110",
+    "data": {
+     "sampleA": [
+      "media/samples/DDM-110/DDM-110 Hat Closed.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/DDM-110/DDM-110 110_rim.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/DDM-110/DDM-110 Tom-01.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/DDM-110/Dub Chords Gb 90.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/DDM-110/DDM-110 110_kick.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/DDM-110/DDM-110 110_snare.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/DDM-110/DDM-110 Clap.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/DDM-110/DDM-110 Hat Open.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "34": {
+    "id": 34,
+    "name": "Rhythm-Ace",
+    "data": {
+     "sampleA": [
+      "media/samples/Rhythm-Ace/Rhythm-Ace HHCL.WAV"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/Rhythm-Ace/Rhythm-Ace CLAVE.WAV"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/Rhythm-Ace/Rhythm-Ace KICK2.WAV"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/Rhythm-Ace/Dub Chords Bbm 90.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/Rhythm-Ace/Rhythm-Ace KICK1.WAV"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/Rhythm-Ace/Rhythm-Ace SNARE1.WAV"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/Rhythm-Ace/Rhythm-Ace KICK3.WAV"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/Rhythm-Ace/Rhythm-Ace HHOP.WAV"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "35": {
+    "id": 35,
+    "name": "Rhythm-King",
+    "data": {
+     "sampleA": [
+      "media/samples/Rhythm-King/Rhythm-King HH Cl.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/Rhythm-King/Rhythm-King Wood.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/Rhythm-King/Rhythm-King Bongo.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/Rhythm-King/Dub Chords Cm 115.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/Rhythm-King/Rhythm-King Kick.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/Rhythm-King/Rhythm-King Snare.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/Rhythm-King/Rhythm-King Crash.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/Rhythm-King/Rhythm-King HH Op.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "36": {
+    "id": 36,
+    "name": "XE-8",
+    "data": {
+     "sampleA": [
+      "media/samples/XE-8/XE8 Hat Closed ext_4.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/XE-8/XE8 Sidestick ext_3.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/XE-8/XE8 Tom 1 ext_6.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/XE-8/Dub Chords Gb 90.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/XE-8/XE8 Kick ext_1.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/XE-8/XE8 Snare ext_2.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/XE-8/XE8 Clap int_15.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/XE-8/XE8 Block 1 ext_14.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "37": {
+    "id": 37,
+    "name": "XR-10",
+    "data": {
+     "sampleA": [
+      "media/samples/XR-10/XR10clhat.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/XR-10/XR-10 clave.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/XR-10/XR-10 tom1_h.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/XR-10/Dub Chords Gm 140.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/XR-10/XR-10 kick_1.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/XR-10/XR-10 snr_1.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/XR-10/XR-10 claps.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/XR-10/XR-10 tamb.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "38": {
+    "id": 38,
+    "name": "D4 fx",
+    "data": {
+     "sampleA": [
+      "media/samples/D4 fx/D4 fx HiHat Closed.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/D4 fx/D4 fx Rim.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/D4 fx/D4 fx Conga.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/D4 fx/Dub Keys C 120.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/D4 fx/D4 fx Kick.WAV"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/D4 fx/D4 fx Snare 1.WAV"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/D4 fx/D4 fx Clap.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/D4 fx/D4 fx Shaker.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "39": {
+    "id": 39,
+    "name": "HR-16",
+    "data": {
+     "sampleA": [
+      "media/samples/HR-16/HR-16 OOH.WAV"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/HR-16/HR-16 RIMSHOT1.WAV"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/HR-16/HR-16 TOM01.WAV"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/HR-16/Dub Chords Bbm 90.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/HR-16/HR-16 BDRM01.WAV"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/HR-16/HR-16 SNARE01.WAV"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/HR-16/HR-16 CLAP01.WAV"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/HR-16/HR-16 OHH01.WAV"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "40": {
+    "id": 40,
+    "name": "DR-110",
+    "data": {
+     "sampleA": [
+      "media/samples/DR-110/DR-110 110 CLHH.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/DR-110/DR-110 110 RIM.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/DR-110/DR-110 110 TOM.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/DR-110/Dub Chords Cm 115.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/DR-110/DR-110 110KIK.WAV"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/DR-110/DR-110 110SNR.WAV"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/DR-110/DR-110 Clap.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/DR-110/DR-110 110OHH.WAV"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "41": {
+    "id": 41,
+    "name": "DR-220A",
+    "data": {
+     "sampleA": [
+      "media/samples/DR-220A/DR-220A 01- DR220A CH.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/DR-220A/DR-220A 01- DR220A RIM.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/DR-220A/DR-220A 01- DR220A LT.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/DR-220A/Dub Chords Gb 90.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/DR-220A/DR-220A 01- DR220A BD.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/DR-220A/DR-220A 01- DR220A SD.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/DR-220A/DR-220A 01- DR220A HCP.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/DR-220A/DR-220A 01- DR220A HT.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "42": {
+    "id": 42,
+    "name": "Bohm Soundlab",
+    "data": {
+     "sampleA": [
+      "media/samples/Bohm Soundlab/BOHM HH CL.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/Bohm Soundlab/BOHM CLAVES.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/Bohm Soundlab/BOHM TOM1.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/Bohm Soundlab/Dub Chords Gm 140.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/Bohm Soundlab/BOHM BASS DR.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/Bohm Soundlab/BOHM SNR.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/Bohm Soundlab/BOHM CLAP.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/Bohm Soundlab/BOHM TAMBRN.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "43": {
+    "id": 43,
+    "name": "MT-100",
+    "data": {
+     "sampleA": [
+      "media/samples/MT-100/mt100_hhc.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/MT-100/mt100_tomhi.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/MT-100/mt100_tomlo.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/MT-100/Dub Keys C 120.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/MT-100/mt100_bd.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/MT-100/mt100_sd.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/MT-100/mt100_tomhi.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/MT-100/mt100_hho.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "44": {
+    "id": 44,
+    "name": "MT-500",
+    "data": {
+     "sampleA": [
+      "media/samples/MT-500/mt500_hhc.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/MT-500/mt500_rim.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/MT-500/mt500_tomlo.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/MT-500/Dub Chords Bbm 90.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/MT-500/mt500_bd.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/MT-500/mt500_sd.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/MT-500/mt500_clap.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/MT-500/mt500_hho.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "45": {
+    "id": 45,
+    "name": "PT-68",
+    "data": {
+     "sampleA": [
+      "media/samples/PT-68/PT-68 Casio PT-68 - HHC.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/PT-68/PT-68 Casio PT-68 - Clave.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/PT-68/PT-68 Casio PT-68 - Tom Low.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/PT-68/Dub Chords Cm 115.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/PT-68/PT-68 Casio PT-68 - Kick.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/PT-68/PT-68 Casio PT-68 - Snare.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/PT-68/PT-68 Casio PT-68 - Tom High.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/PT-68/PT-68 Casio PT-68 - HHO.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "46": {
+    "id": 46,
+    "name": "SK-1",
+    "data": {
+     "sampleA": [
+      "media/samples/SK-1/skclhat.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/SK-1/skloop.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/SK-1/sklotom.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/SK-1/Dub Chords Gb 90.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/SK-1/skkick.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/SK-1/sksnare.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/SK-1/skhitom.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/SK-1/skophat.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "47": {
+    "id": 47,
+    "name": "E-Drum",
+    "data": {
+     "sampleA": [
+      "media/samples/E-Drum/E-Drum Gong.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/E-Drum/E-Drum Ride.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/E-Drum/E-Drum Tom 1.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/E-Drum/Dub Chords Gm 140.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/E-Drum/E-Drum Kick.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/E-Drum/E-Drum Snare.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/E-Drum/E-Drum Clap.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/E-Drum/E-Drum Kick2.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "48": {
+    "id": 48,
+    "name": "SP-12",
+    "data": {
+     "sampleA": [
+      "media/samples/SP-12/SP-12 HHCLOSE1.WAV"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/SP-12/SP-12 RIMSHOT1.WAV"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/SP-12/SP-12 TOMLOW1.WAV"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/SP-12/Dub Keys C 120.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/SP-12/SP-12 BDRUM1.WAV"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/SP-12/SP-12 SNARE1.WAV"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/SP-12/SP-12 Clap.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/SP-12/SP-12 HHOPEN1.WAV"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "49": {
+    "id": 49,
+    "name": "Rhythm Box",
+    "data": {
+     "sampleA": [
+      "media/samples/Rhythm Box/Rhythm Box EKO Rhythm Box - HHC.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/Rhythm Box/Rhythm Box EKO Rhythm Box - Clave 01.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/Rhythm Box/Rhythm Box EKO Rhythm Box - Conga Low.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/Rhythm Box/Dub Chords Bbm 90.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/Rhythm Box/Rhythm Box EKO Rhythm Box - Kick.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/Rhythm Box/Rhythm Box EKO Rhythm Box - Snare.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/Rhythm Box/Rhythm Box EKO Rhythm Box - Wood.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/Rhythm Box/Rhythm Box EKO Rhythm Box - HHO 01.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "50": {
+    "id": 50,
+    "name": "DRM-16",
+    "data": {
+     "sampleA": [
+      "media/samples/DRM-16/DRM-16 EH16 HH1    .wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/DRM-16/DRM-16 EH16 BD2    .wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/DRM-16/DRM-16 EH16 BD3    .wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/DRM-16/Dub Chords Cm 115.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/DRM-16/DRM-16 EH16 BD1    .wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/DRM-16/DRM-16 EH16 SD1    .wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/DRM-16/DRM-16 EH16 CLAP1  .wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/DRM-16/DRM-16 EH16 BD4    .wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "51": {
+    "id": 51,
+    "name": "DRM-32",
+    "data": {
+     "sampleA": [
+      "media/samples/DRM-32/DRM-32 EH32 HH1    .wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/DRM-32/DRM-32 EH32 RIM1   .wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/DRM-32/DRM-32 EH32TOM1    .wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/DRM-32/Dub Chords Gb 90.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/DRM-32/DRM-32 EH32 BD01   .wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/DRM-32/DRM-32 EH32 SD1    .wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/DRM-32/DRM-32 EH32CLAP1   .wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/DRM-32/DRM-32 EH32 BD02   .wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "52": {
+    "id": 52,
+    "name": "Fairlight IIx",
+    "data": {
+     "sampleA": [
+      "media/samples/Fairlight IIx/Fairlight IIx HHClosed.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/Fairlight IIx/Fairlight IIx Rim.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/Fairlight IIx/Fairlight IIx Tom1.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/Fairlight IIx/Dub Chords Gm 140.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/Fairlight IIx/Fairlight IIx BD1.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/Fairlight IIx/Fairlight IIx SNREL.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/Fairlight IIx/Fairlight IIx Clap.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/Fairlight IIx/Fairlight IIx Cabasa.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "53": {
+    "id": 53,
+    "name": "MFB 501",
+    "data": {
+     "sampleA": [
+      "media/samples/MFB 501/MFB 501 501 HH  01  .wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/MFB 501/MFB 501 501 RIMA 1  .wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/MFB 501/MFB 501 501 TOMA 1  .wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/MFB 501/Dub Keys C 120.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/MFB 501/MFB 501 501 BD01    .wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/MFB 501/MFB 501 501 SD01    .wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/MFB 501/MFB 501 501 BD02    .wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/MFB 501/MFB 501 501 HHO 01  .wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "54": {
+    "id": 54,
+    "name": "MFB 512",
+    "data": {
+     "sampleA": [
+      "media/samples/MFB 512/MFB 512 512hhcl.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/MFB 512/MFB 512 512cymb.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/MFB 512/MFB 512 512lotom.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/MFB 512/Dub Chords Bbm 90.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/MFB 512/MFB 512 512bdrum.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/MFB 512/MFB 512 512snare.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/MFB 512/MFB 512 512clap.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/MFB 512/MFB 512 512 loop.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "55": {
+    "id": 55,
+    "name": "Hammond Rhythm",
+    "data": {
+     "sampleA": [
+      "media/samples/Hammond Rhythm/Hammond Rhythm - HHC.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/Hammond Rhythm/Hammond Rhythm - Cymbal.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/Hammond Rhythm/Hammond Rhythm - Snare 02.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/Hammond Rhythm/Dub Chords Cm 115.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/Hammond Rhythm/Hammond Rhythm - Kick.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/Hammond Rhythm/Hammond Rhythm - Snare 01.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/Hammond Rhythm/Hammond Rhythm - Cymbal.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/Hammond Rhythm/Hammond Rhythm - HHO.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "56": {
+    "id": 56,
+    "name": "Hohner-Rhythm 80",
+    "data": {
+     "sampleA": [
+      "media/samples/Hohner-Rhythm 80/Hohner Rhythm 80 - HHC.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/Hohner-Rhythm 80/Hohner Rhythm 80 - Snap.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/Hohner-Rhythm 80/Hohner Rhythm 80 - Tom.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/Hohner-Rhythm 80/Dub Chords Gb 90.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/Hohner-Rhythm 80/Hohner Rhythm 80 - Kick.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/Hohner-Rhythm 80/Hohner Rhythm 80 - Snare.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/Hohner-Rhythm 80/Hohner Rhythm 80 - Wood.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/Hohner-Rhythm 80/Hohner Rhythm 80 - HHO.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "57": {
+    "id": 57,
+    "name": "Xbase-09",
+    "data": {
+     "sampleA": [
+      "media/samples/Xbase-09/Xbase-09 Clhh01.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/Xbase-09/Xbase-09 Rim01.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/Xbase-09/Xbase-09 Rim02.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/Xbase-09/Dub Chords Gm 140.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/Xbase-09/Xbase-09 BassDr01.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/Xbase-09/Xbase-09 Snare01.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/Xbase-09/Xbase-09 Clap01.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/Xbase-09/Xbase-09 Ophh01.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "58": {
+    "id": 58,
+    "name": "R-50",
+    "data": {
+     "sampleA": [
+      "media/samples/R-50/R-50 hhcl.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/R-50/R-50 R50E RIM.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/R-50/R-50 toml.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/R-50/Dub Keys C 120.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/R-50/R-50 bd1.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/R-50/R-50 sd1.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/R-50/R-50 clap.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/R-50/R-50 agog.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "59": {
+    "id": 59,
+    "name": "XD-5",
+    "data": {
+     "sampleA": [
+      "media/samples/XD-5/XD5clhat.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/XD-5/XD5hit.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/XD-5/XD5tom1.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/XD-5/Dub Chords Bbm 90.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/XD-5/XD5bd01.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/XD-5/XD5sd01.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/XD-5/XD5bd02.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/XD-5/XD5ophat.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "60": {
+    "id": 60,
+    "name": "DDD-1",
+    "data": {
+     "sampleA": [
+      "media/samples/DDD-1/DDD-1 Dclhat01.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/DDD-1/DDD-1 Drim.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/DDD-1/DDD-1 Dtom.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/DDD-1/Dub Chords Cm 115.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/DDD-1/DDD-1 Dbd01.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/DDD-1/DDD1 EQ-SD1.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/DDD-1/DDD-1 Dclap.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/DDD-1/DDD-1 Dtamb.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "61": {
+    "id": 61,
+    "name": "KR-55 Rhythm 55",
+    "data": {
+     "sampleA": [
+      "media/samples/KR-55 Rhythm 55/KR-55 Rhythm 55 55.hh1.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/KR-55 Rhythm 55/KR-55 Rhythm 55 Claves.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/KR-55 Rhythm 55/KR-55 Rhythm 55 Tom.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/KR-55 Rhythm 55/Dub Chords Gb 90.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/KR-55 Rhythm 55/KR-55 Rhythm 55 55.bd1.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/KR-55 Rhythm 55/KR-55 Rhythm 55 55.sd1.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/KR-55 Rhythm 55/KR-55 Rhythm 55 Conga.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/KR-55 Rhythm 55/KR-55 Rhythm 55 55.cow1.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "62": {
+    "id": 62,
+    "name": "MP7 Mini Pops",
+    "data": {
+     "sampleA": [
+      "media/samples/MP7 Mini Pops/MP7 Mini Pops Guira.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/MP7 Mini Pops/MP7 Mini Pops Clave.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/MP7 Mini Pops/MP7 Mini Pops Bongo1.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/MP7 Mini Pops/Dub Chords Gm 140.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/MP7 Mini Pops/MP7 Mini Pops 808 Kick.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/MP7 Mini Pops/MP7 Mini Pops Snare1.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/MP7 Mini Pops/MP7 Mini Pops Bongo2.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/MP7 Mini Pops/MP7 Mini Pops Cow.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "63": {
+    "id": 63,
+    "name": "Linn 9000",
+    "data": {
+     "sampleA": [
+      "media/samples/Linn 9000/Linn 9000 HHCLOSE1.WAV"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/Linn 9000/Linn 9000 RIM1.WAV"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/Linn 9000/Linn 9000 TOM1.WAV"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/Linn 9000/Dub Keys C 120.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/Linn 9000/Linn 9000 BDRUM1.WAV"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/Linn 9000/Linn 9000 SNARE1.WAV"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/Linn 9000/LINNCLAP.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/Linn 9000/Linn 9000 TAMB1.WAV"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "64": {
+    "id": 64,
+    "name": "LM-2",
+    "data": {
+     "sampleA": [
+      "media/samples/LM-2/LM-2 chh.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/LM-2/LM-2 sst.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/LM-2/LM-2 sd2.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/LM-2/Dub Chords Bbm 90.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/LM-2/LM-2 kick1.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/LM-2/LM-2 sd1.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/LM-2/LM-2 clap.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/LM-2/LM-2 cowb.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "65": {
+    "id": 65,
+    "name": "Synsonics Drums",
+    "data": {
+     "sampleA": [
+      "media/samples/Synsonics Drums/Synsonics Drums mattel-hh1.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/Synsonics Drums/Synsonics Drums MatBd.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/Synsonics Drums/Synsonics Drums mattel-tom01.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/Synsonics Drums/Dub Chords Cm 115.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/Synsonics Drums/Synsonics Drums mattel-bd1.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/Synsonics Drums/Synsonics Drums mattel-sd1.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/Synsonics Drums/Synsonics Drums MatSn.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/Synsonics Drums/Synsonics Drums mattel-hho1.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "66": {
+    "id": 66,
+    "name": "Drumstation",
+    "data": {
+     "sampleA": [
+      "media/samples/Drumstation/Drumstation DS00909Clap.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/Drumstation/Drumstation DS00808Clave.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/Drumstation/Drumstation DS00808TomLo.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/Drumstation/Dub Chords Gb 90.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/Drumstation/Drumstation DS00808Kick.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/Drumstation/Drumstation DS00808Snare.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/Drumstation/Drumstation DS00808Clap.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/Drumstation/Drumstation DS00808Cowbell.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "67": {
+    "id": 67,
+    "name": "Oberheim DX",
+    "data": {
+     "sampleA": [
+      "media/samples/Oberheim DX/Oberheim DX - HHC.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/Oberheim DX/Oberheim DX - Rimshot.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/Oberheim DX/Oberheim DX - Tom.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/Oberheim DX/Dub Chords Gm 140.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/Oberheim DX/Oberheim DX - Kick.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/Oberheim DX/Oberheim DX - Snare 1.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/Oberheim DX/Oberheim DX - Clap.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/Oberheim DX/Oberheim DX - Shaker.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "68": {
+    "id": 68,
+    "name": "CR-68",
+    "data": {
+     "sampleA": [
+      "media/samples/CR-68/CR68 P01.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/CR-68/CR68 P02.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/CR-68/CR68 TOM.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/CR-68/Dub Keys C 120.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/CR-68/CR68 KICK1.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/CR-68/CR68 SNR1.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/CR-68/CR68 P03.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/CR-68/CR68 OHH.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "69": {
+    "id": 69,
+    "name": "CR-8000",
+    "data": {
+     "sampleA": [
+      "media/samples/CR-8000/CR8KCHAT.WAV"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/CR-8000/CR-8000 Claves.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/CR-8000/CR-8000 Tom L.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/CR-8000/Dub Chords Bbm 90.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/CR-8000/CRBASS.WAV"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/CR-8000/CR-8000 Snare.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/CR-8000/CR-8000 Clap.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/CR-8000/CROHH.WAV"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "70": {
+    "id": 70,
+    "name": "TR-505",
+    "data": {
+     "sampleA": [
+      "media/samples/TR-505/TR505clhat.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/TR-505/TR-505 Rimshot.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/TR-505/TR-505 Tom L.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/TR-505/Dub Chords Cm 115.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/TR-505/TR-505 Bassdrum.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/TR-505/TR-505 Snaredrum.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/TR-505/TR-505 Clap.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/TR-505/TR-505 Hat Open.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "71": {
+    "id": 71,
+    "name": "TR-66",
+    "data": {
+     "sampleA": [
+      "media/samples/TR-66/TR-66 66-hh-05.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/TR-66/TR-66 66-rim-01.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/TR-66/TR-66 66-bd-02.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/TR-66/Dub Chords Gb 90.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/TR-66/TR-66 66-bd-01.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/TR-66/TR-66 66-sd-01.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/TR-66/TR-66 66-bd-03.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/TR-66/TR-66 66-hho-03.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "72": {
+    "id": 72,
+    "name": "TR-77 Rhythm 77",
+    "data": {
+     "sampleA": [
+      "media/samples/TR-77 Rhythm 77/TR-77 Rhythm 77 Roland_TR-77_HH Cl.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/TR-77 Rhythm 77/TR-77 Rhythm 77 Roland_TR-77_Rim.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/TR-77 Rhythm 77/TR-77 Rhythm 77 Roland_TR-77_Tom Lo.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/TR-77 Rhythm 77/Dub Chords Gm 140.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/TR-77 Rhythm 77/TR-77 Rhythm 77 Roland_TR-77_Kick.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/TR-77 Rhythm 77/TR-77 Rhythm 77 Roland_TR-77_Snare.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/TR-77 Rhythm 77/TR-77 Rhythm 77 Roland_TR-77_Clave.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/TR-77 Rhythm 77/TR-77 Rhythm 77 Roland_TR-77_Guiro.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "73": {
+    "id": 73,
+    "name": "TR-808 BlackFace",
+    "data": {
+     "sampleA": [
+      "media/samples/TR-808 BlackFace/TR-808 CHH.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/TR-808 BlackFace/TR-808 Claves.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/TR-808 BlackFace/TR-808 H-Tom-01.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/TR-808 BlackFace/Dub Keys C 120.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/TR-808 BlackFace/TR-808 Kick-01.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/TR-808 BlackFace/TR-808 Snare-01.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/TR-808 BlackFace/TR-808 Clap.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/TR-808 BlackFace/TR-808 OHH-01.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "74": {
+    "id": 74,
+    "name": "DRM1",
+    "data": {
+     "sampleA": [
+      "media/samples/DRM1/DRM1 Vermona DRM - HHC.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/DRM1/DRM1 Vermona DRM - Clave.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/DRM1/DRM1 Vermona DRM - Tom Low.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/DRM1/Dub Chords Bbm 90.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/DRM1/DRM1 Vermona DRM - Kick.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/DRM1/DRM1 Vermona Drum - Snare.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/DRM1/DRM1 Vermona DRM - Handclap.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/DRM1/DRM1 Vermona DRM - HHO.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "75": {
+    "id": 75,
+    "name": "ER-9",
+    "data": {
+     "sampleA": [
+      "media/samples/ER-9/ER-9 Vermona ER-9 - HHC.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/ER-9/ER-9 Vermona ER-9 - Clave.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/ER-9/ER-9 Vermona ER-9 - Tom.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/ER-9/Dub Chords Cm 115.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/ER-9/ER-9 Vermona ER-9 - Kick.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/ER-9/ER-9 Vermona ER-9 - Snare.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/ER-9/ER-9 Vermona ER-9 - Bongo.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/ER-9/ER-9 Vermona ER-9 - HHO.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "76": {
+    "id": 76,
+    "name": "Space Drum",
+    "data": {
+     "sampleA": [
+      "media/samples/Space Drum/Space Drum HHCLOSE1.WAV"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/Space Drum/Space Drum RIMSHOT.WAV"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/Space Drum/Space Drum TOM1.WAV"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/Space Drum/Dub Chords Gb 90.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/Space Drum/Space Drum BASS1.WAV"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/Space Drum/Space Drum SNARE1.WAV"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/Space Drum/Space Drum SEQ1.WAV"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/Space Drum/Space Drum COWBELL.WAV"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "77": {
+    "id": 77,
+    "name": "Swingin Rhythm",
+    "data": {
+     "sampleA": [
+      "media/samples/Swingin Rhythm/Swingin Rhythm WurlitzerSR_HH Cl.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/Swingin Rhythm/Swingin Rhythm WurlitzerSR_Clave.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/Swingin Rhythm/Swingin Rhythm WurlitzerSR_Conga Hi.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/Swingin Rhythm/Dub Chords Gm 140.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/Swingin Rhythm/Swingin Rhythm WurlitzerSR_Kick.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/Swingin Rhythm/Swingin Rhythm WurlitzerSR_Snare.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/Swingin Rhythm/Swingin Rhythm WurlitzerSR_HH Op.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/Swingin Rhythm/Swingin Rhythm WurlitzerSR_Kick2.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "78": {
+    "id": 78,
+    "name": "RX-11",
+    "data": {
+     "sampleA": [
+      "media/samples/RX-11/RX11clhat.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/RX-11/RX11rim.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/RX-11/RX11sd.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/RX-11/Dub Keys C 120.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/RX-11/RX11 Kick (RX-15 fallback).wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/RX-11/RX11sd02.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/RX-11/RX11clap.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/RX-11/RX11ophat.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   },
+   "79": {
+    "id": 79,
+    "name": "RX-15",
+    "data": {
+     "sampleA": [
+      "media/samples/RX-15/RX15 CLHH.wav"
+     ],
+     "A_Pan": [
+      0.45
+     ],
+     "sampleB": [
+      "media/samples/RX-15/RX15 RIM SHT.wav"
+     ],
+     "B_Pan": [
+      -0.5
+     ],
+     "sampleC": [
+      "media/samples/RX-15/RX15 TOM1.wav"
+     ],
+     "C_Pan": [
+      -0.3
+     ],
+     "sampleD": [
+      "media/samples/RX-15/Dub Chords Bbm 90.wav"
+     ],
+     "D_Pan": [
+      0.0
+     ],
+     "sampleE": [
+      "media/samples/RX-15/RX15 BASS D1.wav"
+     ],
+     "E_Pan": [
+      0.0
+     ],
+     "sampleF": [
+      "media/samples/RX-15/RX15 SNR D1.wav"
+     ],
+     "F_Pan": [
+      0.0
+     ],
+     "sampleG": [
+      "media/samples/RX-15/RX15 HNDCLAP.wav"
+     ],
+     "G_Pan": [
+      0.25
+     ],
+     "sampleH": [
+      "media/samples/RX-15/RX15 OPHH.wav"
+     ],
+     "H_Pan": [
+      -0.6
+     ]
+    }
+   }
+  }
+ }
+}

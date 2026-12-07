@@ -1,0 +1,24 @@
+# Generated local build products and native test fixtures
+build/
+dist/
+Native Verify.maxpat
+* QA.maxpat
+* QA.mxf
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Personal performances, recordings and backups
+recordings/
+backups/
+*.wav.asd
+
+# Local packaging and operating-system files
+*.app/
+*.zip
+*.log
+.DS_Store
+._*
+.env
+.env.*

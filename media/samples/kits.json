@@ -1,0 +1,672 @@
+{
+ "808 Dub": {
+  "A": "TR-808 CHH.wav",
+  "B": "TR-808 Rimshot.wav",
+  "C": "TR-808 L-Conga-01.wav",
+  "D": "Dub Chords Cm 115.wav",
+  "E": "TR-808 Kick-05.wav",
+  "F": "TR-808 Snare-03.wav",
+  "G": "TR-808 Clap.wav",
+  "H": "TR-808 Cowbell.wav"
+ },
+ "808 Deep": {
+  "A": "TR-808 OHH-02.wav",
+  "B": "TR-808 Claves.wav",
+  "C": "TR-808 M-Tom-02.wav",
+  "D": "Dub Chords Gm 140.wav",
+  "E": "TR-808 Kick-C-01.wav",
+  "F": "TR-808 Snare-07.wav",
+  "G": "TR-808 H-Conga-01.wav",
+  "H": "TR-808 Maracas.wav"
+ },
+ "909": {
+  "A": "909 Closed Hat.wav",
+  "B": "909 Rim.wav",
+  "C": "909 Low Tom.wav",
+  "D": "Dub Keys C 120.wav",
+  "E": "909 Kick.wav",
+  "F": "909 Snare.wav",
+  "G": "909 Clap.wav",
+  "H": "909 Open Hat.wav"
+ },
+ "Linn": {
+  "A": "LINN CLHH.wav",
+  "B": "LINN STICK.wav",
+  "C": "LINN TOM 2.wav",
+  "D": "Dub Chords Bbm 90.wav",
+  "E": "LINN KICK.wav",
+  "F": "LINN SNARE.wav",
+  "G": "LINN CLAP.wav",
+  "H": "LINN TAMB.wav"
+ },
+ "LinnDrum": {
+  "A": "LinnDrum Hat.aif",
+  "B": "LinnDrum Rim.aif",
+  "C": "LinnDrum Conga.aif",
+  "D": "Dub Chords Gb 90.wav",
+  "E": "LinnDrum Kick.aif",
+  "F": "LinnDrum Snare.aif",
+  "G": "LinnDrum Clap.aif",
+  "H": "LinnDrum Cowbell.aif"
+ },
+ "SP-1200": {
+  "A": "SP CLHH1.wav",
+  "B": "SP RIM.wav",
+  "C": "SP CONGA2.wav",
+  "D": "SP VIBRA.wav",
+  "E": "SP KICK1.wav",
+  "F": "SP SNARE2.wav",
+  "G": "SP OPHH1.wav",
+  "H": "SP CABASA1.wav"
+ },
+ "Polyvox": {
+  "A": "Polyvox hat03.wav",
+  "B": "Polyvox rimshot01.wav",
+  "C": "Polyvox tom03.wav",
+  "D": "Polyvox perc05.wav",
+  "E": "Polyvox bassdrum03.wav",
+  "F": "Polyvox snare04.wav",
+  "G": "Polyvox clap02.wav",
+  "H": "Polyvox perc02.wav"
+ },
+ "Micro Perc": {
+  "A": "Micro Perc 03.wav",
+  "B": "Micro Perc 11.wav",
+  "C": "Micro Perc 17.wav",
+  "D": "Micro Perc 25.wav",
+  "E": "Micro Perc 00.wav",
+  "F": "Micro Perc 06.wav",
+  "G": "Micro Perc 40.wav",
+  "H": "Micro Perc 55.wav"
+ },
+ "CR-78": {
+  "A": "CR-78 HHCLOSE1.WAV",
+  "B": "CR78 RIM.wav",
+  "C": "CR-78 HICONGA.WAV",
+  "D": "Dub Chords Bbm 90.wav",
+  "E": "CR-78 BDRUM1.WAV",
+  "F": "CR-78 SNARE1.WAV",
+  "G": "CR78 PERCLP.wav",
+  "H": "CR-78 TAMB1.WAV"
+ },
+ "TR-606": {
+  "A": "TR-606 606 CH.wav",
+  "B": "TR-606 Tom H.wav",
+  "C": "TR-606 Tom L.wav",
+  "D": "Dub Chords Cm 115.wav",
+  "E": "TR-606 606 BD.wav",
+  "F": "TR-606 606 SD.wav",
+  "G": "TR-606 606 CY.wav",
+  "H": "TR-606 Hat Open.wav"
+ },
+ "TR-707": {
+  "A": "TR-707 707_HHC.WAV",
+  "B": "TR-707 707_RIM.WAV",
+  "C": "TR-707 Tom L.wav",
+  "D": "Dub Chords Gb 90.wav",
+  "E": "TR-707 BDRUM1.WAV",
+  "F": "TR707 SD 1.wav",
+  "G": "TR-707 CLAP.WAV",
+  "H": "TR-707 707_COW.WAV"
+ },
+ "DMX": {
+  "A": "DMX HAT1A.WAV",
+  "B": "DMX CLIK.WAV",
+  "C": "DMX DXTOM.WAV",
+  "D": "Dub Chords Gm 140.wav",
+  "E": "DMX 21KICK.WAV",
+  "F": "DMX SNARE6.WAV",
+  "G": "DMX CLAP.WAV",
+  "H": "DMX COWBELL.WAV"
+ },
+ "LM-1": {
+  "A": "LM-1 chh.wav",
+  "B": "LM-1 sst.wav",
+  "C": "LM-1 lotom.wav",
+  "D": "Dub Keys C 120.wav",
+  "E": "LM-1 kick1.wav",
+  "F": "LM-1 sd1.wav",
+  "G": "LM-1 clap.wav",
+  "H": "LM-1 ohh.wav"
+ },
+ "Drumulator": {
+  "A": "Drumulator ROLAND HH.wav",
+  "B": "Drumulator Claves.wav",
+  "C": "Drumulator Tom L.wav",
+  "D": "Dub Chords Bbm 90.wav",
+  "E": "Drumulator GATE-BD.wav",
+  "F": "Drumulator GATE-SD.wav",
+  "G": "Drumulator Clap.wav",
+  "H": "Drumulator Cowbell.wav"
+ },
+ "KPR-77": {
+  "A": "KPRCLHH.WAV",
+  "B": "KPR-77 Tom H.wav",
+  "C": "KPR-77 Tom L.wav",
+  "D": "Dub Chords Cm 115.wav",
+  "E": "KPRKICK.WAV",
+  "F": "KPRSNARE.WAV",
+  "G": "KPR-77 Clap.wav",
+  "H": "KPROPHH.WAV"
+ },
+ "RZ-1": {
+  "A": "RZ1 CLHH.wav",
+  "B": "RZ1 RIM.wav",
+  "C": "RZ1 TOM1.wav",
+  "D": "Dub Chords Gb 90.wav",
+  "E": "RZ1 BD.wav",
+  "F": "RZ1 SD.wav",
+  "G": "RZ1 CLAP.wav",
+  "H": "RZ1 OPHH.wav"
+ },
+ "MPC-60": {
+  "A": "MPC-60 Closed Hat.wav",
+  "B": "MPC-60 Click.wav",
+  "C": "MPC-60 Bongo.wav",
+  "D": "Dub Chords Gm 140.wav",
+  "E": "MPC-60 Bass.wav",
+  "F": "MPC-60 Snare 1.wav",
+  "G": "MPC-60 Clap.wav",
+  "H": "MPC-60 Open Hat.wav"
+ },
+ "Drumtraks": {
+  "A": "Drumtraks closed.wav",
+  "B": "Drumtraks rim.wav",
+  "C": "Drumtraks TOM1.WAV",
+  "D": "Dub Keys C 120.wav",
+  "E": "Drumtraks bass.wav",
+  "F": "Drumtraks snare.wav",
+  "G": "Drumtraks CLAPS.WAV",
+  "H": "Drumtraks open.wav"
+ },
+ "Mini Pops": {
+  "A": "Mini Pops HHCLOSE1.WAV",
+  "B": "Mini Pops pops-rim1.wav",
+  "C": "Mini Pops tom1.wav",
+  "D": "Dub Chords Bbm 90.wav",
+  "E": "Mini Pops bd1.wav",
+  "F": "Mini Pops sd1.wav",
+  "G": "Mini Pops bd2.wav",
+  "H": "Mini Pops HHOPEN1.WAV"
+ },
+ "TR-626": {
+  "A": "TR-626 626 CH.wav",
+  "B": "TR-626 626_rim.wav",
+  "C": "TR-626 626htom1.wav",
+  "D": "Dub Chords Cm 115.wav",
+  "E": "TR-626 626 BD 1.wav",
+  "F": "TR-626 626 SD 1.wav",
+  "G": "TR-626 626_clap.wav",
+  "H": "TR-626 626_ohh.wav"
+ },
+ "DDM-110": {
+  "A": "DDM-110 Hat Closed.wav",
+  "B": "DDM-110 110_rim.wav",
+  "C": "DDM-110 Tom-01.wav",
+  "D": "Dub Chords Gb 90.wav",
+  "E": "DDM-110 110_kick.wav",
+  "F": "DDM-110 110_snare.wav",
+  "G": "DDM-110 Clap.wav",
+  "H": "DDM-110 Hat Open.wav"
+ },
+ "Rhythm-Ace": {
+  "A": "Rhythm-Ace HHCL.WAV",
+  "B": "Rhythm-Ace CLAVE.WAV",
+  "C": "Rhythm-Ace KICK2.WAV",
+  "D": "Dub Chords Bbm 90.wav",
+  "E": "Rhythm-Ace KICK1.WAV",
+  "F": "Rhythm-Ace SNARE1.WAV",
+  "G": "Rhythm-Ace KICK3.WAV",
+  "H": "Rhythm-Ace HHOP.WAV"
+ },
+ "Rhythm-King": {
+  "A": "Rhythm-King HH Cl.wav",
+  "B": "Rhythm-King Wood.wav",
+  "C": "Rhythm-King Bongo.wav",
+  "D": "Dub Chords Cm 115.wav",
+  "E": "Rhythm-King Kick.wav",
+  "F": "Rhythm-King Snare.wav",
+  "G": "Rhythm-King Crash.wav",
+  "H": "Rhythm-King HH Op.wav"
+ },
+ "XE-8": {
+  "A": "XE8 Hat Closed ext_4.wav",
+  "B": "XE8 Sidestick ext_3.wav",
+  "C": "XE8 Tom 1 ext_6.wav",
+  "D": "Dub Chords Gb 90.wav",
+  "E": "XE8 Kick ext_1.wav",
+  "F": "XE8 Snare ext_2.wav",
+  "G": "XE8 Clap int_15.wav",
+  "H": "XE8 Block 1 ext_14.wav"
+ },
+ "XR-10": {
+  "A": "XR10clhat.wav",
+  "B": "XR-10 clave.wav",
+  "C": "XR-10 tom1_h.wav",
+  "D": "Dub Chords Gm 140.wav",
+  "E": "XR-10 kick_1.wav",
+  "F": "XR-10 snr_1.wav",
+  "G": "XR-10 claps.wav",
+  "H": "XR-10 tamb.wav"
+ },
+ "D4 fx": {
+  "A": "D4 fx HiHat Closed.wav",
+  "B": "D4 fx Rim.wav",
+  "C": "D4 fx Conga.wav",
+  "D": "Dub Keys C 120.wav",
+  "E": "D4 fx Kick.WAV",
+  "F": "D4 fx Snare 1.WAV",
+  "G": "D4 fx Clap.wav",
+  "H": "D4 fx Shaker.wav"
+ },
+ "HR-16": {
+  "A": "HR-16 OOH.WAV",
+  "B": "HR-16 RIMSHOT1.WAV",
+  "C": "HR-16 TOM01.WAV",
+  "D": "Dub Chords Bbm 90.wav",
+  "E": "HR-16 BDRM01.WAV",
+  "F": "HR-16 SNARE01.WAV",
+  "G": "HR-16 CLAP01.WAV",
+  "H": "HR-16 OHH01.WAV"
+ },
+ "DR-110": {
+  "A": "DR-110 110 CLHH.wav",
+  "B": "DR-110 110 RIM.wav",
+  "C": "DR-110 110 TOM.wav",
+  "D": "Dub Chords Cm 115.wav",
+  "E": "DR-110 110KIK.WAV",
+  "F": "DR-110 110SNR.WAV",
+  "G": "DR-110 Clap.wav",
+  "H": "DR-110 110OHH.WAV"
+ },
+ "DR-220A": {
+  "A": "DR-220A 01- DR220A CH.wav",
+  "B": "DR-220A 01- DR220A RIM.wav",
+  "C": "DR-220A 01- DR220A LT.wav",
+  "D": "Dub Chords Gb 90.wav",
+  "E": "DR-220A 01- DR220A BD.wav",
+  "F": "DR-220A 01- DR220A SD.wav",
+  "G": "DR-220A 01- DR220A HCP.wav",
+  "H": "DR-220A 01- DR220A HT.wav"
+ },
+ "Bohm Soundlab": {
+  "A": "BOHM HH CL.wav",
+  "B": "BOHM CLAVES.wav",
+  "C": "BOHM TOM1.wav",
+  "D": "Dub Chords Gm 140.wav",
+  "E": "BOHM BASS DR.wav",
+  "F": "BOHM SNR.wav",
+  "G": "BOHM CLAP.wav",
+  "H": "BOHM TAMBRN.wav"
+ },
+ "MT-100": {
+  "A": "mt100_hhc.wav",
+  "B": "mt100_tomhi.wav",
+  "C": "mt100_tomlo.wav",
+  "D": "Dub Keys C 120.wav",
+  "E": "mt100_bd.wav",
+  "F": "mt100_sd.wav",
+  "G": "mt100_tomhi.wav",
+  "H": "mt100_hho.wav"
+ },
+ "MT-500": {
+  "A": "mt500_hhc.wav",
+  "B": "mt500_rim.wav",
+  "C": "mt500_tomlo.wav",
+  "D": "Dub Chords Bbm 90.wav",
+  "E": "mt500_bd.wav",
+  "F": "mt500_sd.wav",
+  "G": "mt500_clap.wav",
+  "H": "mt500_hho.wav"
+ },
+ "PT-68": {
+  "A": "PT-68 Casio PT-68 - HHC.wav",
+  "B": "PT-68 Casio PT-68 - Clave.wav",
+  "C": "PT-68 Casio PT-68 - Tom Low.wav",
+  "D": "Dub Chords Cm 115.wav",
+  "E": "PT-68 Casio PT-68 - Kick.wav",
+  "F": "PT-68 Casio PT-68 - Snare.wav",
+  "G": "PT-68 Casio PT-68 - Tom High.wav",
+  "H": "PT-68 Casio PT-68 - HHO.wav"
+ },
+ "SK-1": {
+  "A": "skclhat.wav",
+  "B": "skloop.wav",
+  "C": "sklotom.wav",
+  "D": "Dub Chords Gb 90.wav",
+  "E": "skkick.wav",
+  "F": "sksnare.wav",
+  "G": "skhitom.wav",
+  "H": "skophat.wav"
+ },
+ "E-Drum": {
+  "A": "E-Drum Gong.wav",
+  "B": "E-Drum Ride.wav",
+  "C": "E-Drum Tom 1.wav",
+  "D": "Dub Chords Gm 140.wav",
+  "E": "E-Drum Kick.wav",
+  "F": "E-Drum Snare.wav",
+  "G": "E-Drum Clap.wav",
+  "H": "E-Drum Kick2.wav"
+ },
+ "SP-12": {
+  "A": "SP-12 HHCLOSE1.WAV",
+  "B": "SP-12 RIMSHOT1.WAV",
+  "C": "SP-12 TOMLOW1.WAV",
+  "D": "Dub Keys C 120.wav",
+  "E": "SP-12 BDRUM1.WAV",
+  "F": "SP-12 SNARE1.WAV",
+  "G": "SP-12 Clap.wav",
+  "H": "SP-12 HHOPEN1.WAV"
+ },
+ "Rhythm Box": {
+  "A": "Rhythm Box EKO Rhythm Box - HHC.wav",
+  "B": "Rhythm Box EKO Rhythm Box - Clave 01.wav",
+  "C": "Rhythm Box EKO Rhythm Box - Conga Low.wav",
+  "D": "Dub Chords Bbm 90.wav",
+  "E": "Rhythm Box EKO Rhythm Box - Kick.wav",
+  "F": "Rhythm Box EKO Rhythm Box - Snare.wav",
+  "G": "Rhythm Box EKO Rhythm Box - Wood.wav",
+  "H": "Rhythm Box EKO Rhythm Box - HHO 01.wav"
+ },
+ "DRM-16": {
+  "A": "DRM-16 EH16 HH1    .wav",
+  "B": "DRM-16 EH16 BD2    .wav",
+  "C": "DRM-16 EH16 BD3    .wav",
+  "D": "Dub Chords Cm 115.wav",
+  "E": "DRM-16 EH16 BD1    .wav",
+  "F": "DRM-16 EH16 SD1    .wav",
+  "G": "DRM-16 EH16 CLAP1  .wav",
+  "H": "DRM-16 EH16 BD4    .wav"
+ },
+ "DRM-32": {
+  "A": "DRM-32 EH32 HH1    .wav",
+  "B": "DRM-32 EH32 RIM1   .wav",
+  "C": "DRM-32 EH32TOM1    .wav",
+  "D": "Dub Chords Gb 90.wav",
+  "E": "DRM-32 EH32 BD01   .wav",
+  "F": "DRM-32 EH32 SD1    .wav",
+  "G": "DRM-32 EH32CLAP1   .wav",
+  "H": "DRM-32 EH32 BD02   .wav"
+ },
+ "Fairlight IIx": {
+  "A": "Fairlight IIx HHClosed.wav",
+  "B": "Fairlight IIx Rim.wav",
+  "C": "Fairlight IIx Tom1.wav",
+  "D": "Dub Chords Gm 140.wav",
+  "E": "Fairlight IIx BD1.wav",
+  "F": "Fairlight IIx SNREL.wav",
+  "G": "Fairlight IIx Clap.wav",
+  "H": "Fairlight IIx Cabasa.wav"
+ },
+ "MFB 501": {
+  "A": "MFB 501 501 HH  01  .wav",
+  "B": "MFB 501 501 RIMA 1  .wav",
+  "C": "MFB 501 501 TOMA 1  .wav",
+  "D": "Dub Keys C 120.wav",
+  "E": "MFB 501 501 BD01    .wav",
+  "F": "MFB 501 501 SD01    .wav",
+  "G": "MFB 501 501 BD02    .wav",
+  "H": "MFB 501 501 HHO 01  .wav"
+ },
+ "MFB 512": {
+  "A": "MFB 512 512hhcl.wav",
+  "B": "MFB 512 512cymb.wav",
+  "C": "MFB 512 512lotom.wav",
+  "D": "Dub Chords Bbm 90.wav",
+  "E": "MFB 512 512bdrum.wav",
+  "F": "MFB 512 512snare.wav",
+  "G": "MFB 512 512clap.wav",
+  "H": "MFB 512 512 loop.wav"
+ },
+ "Hammond Rhythm": {
+  "A": "Hammond Rhythm - HHC.wav",
+  "B": "Hammond Rhythm - Cymbal.wav",
+  "C": "Hammond Rhythm - Snare 02.wav",
+  "D": "Dub Chords Cm 115.wav",
+  "E": "Hammond Rhythm - Kick.wav",
+  "F": "Hammond Rhythm - Snare 01.wav",
+  "G": "Hammond Rhythm - Cymbal.wav",
+  "H": "Hammond Rhythm - HHO.wav"
+ },
+ "Hohner-Rhythm 80": {
+  "A": "Hohner Rhythm 80 - HHC.wav",
+  "B": "Hohner Rhythm 80 - Snap.wav",
+  "C": "Hohner Rhythm 80 - Tom.wav",
+  "D": "Dub Chords Gb 90.wav",
+  "E": "Hohner Rhythm 80 - Kick.wav",
+  "F": "Hohner Rhythm 80 - Snare.wav",
+  "G": "Hohner Rhythm 80 - Wood.wav",
+  "H": "Hohner Rhythm 80 - HHO.wav"
+ },
+ "Xbase-09": {
+  "A": "Xbase-09 Clhh01.wav",
+  "B": "Xbase-09 Rim01.wav",
+  "C": "Xbase-09 Rim02.wav",
+  "D": "Dub Chords Gm 140.wav",
+  "E": "Xbase-09 BassDr01.wav",
+  "F": "Xbase-09 Snare01.wav",
+  "G": "Xbase-09 Clap01.wav",
+  "H": "Xbase-09 Ophh01.wav"
+ },
+ "R-50": {
+  "A": "R-50 hhcl.wav",
+  "B": "R-50 R50E RIM.wav",
+  "C": "R-50 toml.wav",
+  "D": "Dub Keys C 120.wav",
+  "E": "R-50 bd1.wav",
+  "F": "R-50 sd1.wav",
+  "G": "R-50 clap.wav",
+  "H": "R-50 agog.wav"
+ },
+ "XD-5": {
+  "A": "XD5clhat.wav",
+  "B": "XD5hit.wav",
+  "C": "XD5tom1.wav",
+  "D": "Dub Chords Bbm 90.wav",
+  "E": "XD5bd01.wav",
+  "F": "XD5sd01.wav",
+  "G": "XD5bd02.wav",
+  "H": "XD5ophat.wav"
+ },
+ "DDD-1": {
+  "A": "DDD-1 Dclhat01.wav",
+  "B": "DDD-1 Drim.wav",
+  "C": "DDD-1 Dtom.wav",
+  "D": "Dub Chords Cm 115.wav",
+  "E": "DDD-1 Dbd01.wav",
+  "F": "DDD1 EQ-SD1.wav",
+  "G": "DDD-1 Dclap.wav",
+  "H": "DDD-1 Dtamb.wav"
+ },
+ "KR-55 Rhythm 55": {
+  "A": "KR-55 Rhythm 55 55.hh1.wav",
+  "B": "KR-55 Rhythm 55 Claves.wav",
+  "C": "KR-55 Rhythm 55 Tom.wav",
+  "D": "Dub Chords Gb 90.wav",
+  "E": "KR-55 Rhythm 55 55.bd1.wav",
+  "F": "KR-55 Rhythm 55 55.sd1.wav",
+  "G": "KR-55 Rhythm 55 Conga.wav",
+  "H": "KR-55 Rhythm 55 55.cow1.wav"
+ },
+ "MP7 Mini Pops": {
+  "A": "MP7 Mini Pops Guira.wav",
+  "B": "MP7 Mini Pops Clave.wav",
+  "C": "MP7 Mini Pops Bongo1.wav",
+  "D": "Dub Chords Gm 140.wav",
+  "E": "MP7 Mini Pops 808 Kick.wav",
+  "F": "MP7 Mini Pops Snare1.wav",
+  "G": "MP7 Mini Pops Bongo2.wav",
+  "H": "MP7 Mini Pops Cow.wav"
+ },
+ "Linn 9000": {
+  "A": "Linn 9000 HHCLOSE1.WAV",
+  "B": "Linn 9000 RIM1.WAV",
+  "C": "Linn 9000 TOM1.WAV",
+  "D": "Dub Keys C 120.wav",
+  "E": "Linn 9000 BDRUM1.WAV",
+  "F": "Linn 9000 SNARE1.WAV",
+  "G": "LINNCLAP.wav",
+  "H": "Linn 9000 TAMB1.WAV"
+ },
+ "LM-2": {
+  "A": "LM-2 chh.wav",
+  "B": "LM-2 sst.wav",
+  "C": "LM-2 sd2.wav",
+  "D": "Dub Chords Bbm 90.wav",
+  "E": "LM-2 kick1.wav",
+  "F": "LM-2 sd1.wav",
+  "G": "LM-2 clap.wav",
+  "H": "LM-2 cowb.wav"
+ },
+ "Synsonics Drums": {
+  "A": "Synsonics Drums mattel-hh1.wav",
+  "B": "Synsonics Drums MatBd.wav",
+  "C": "Synsonics Drums mattel-tom01.wav",
+  "D": "Dub Chords Cm 115.wav",
+  "E": "Synsonics Drums mattel-bd1.wav",
+  "F": "Synsonics Drums mattel-sd1.wav",
+  "G": "Synsonics Drums MatSn.wav",
+  "H": "Synsonics Drums mattel-hho1.wav"
+ },
+ "Drumstation": {
+  "A": "Drumstation DS00909Clap.wav",
+  "B": "Drumstation DS00808Clave.wav",
+  "C": "Drumstation DS00808TomLo.wav",
+  "D": "Dub Chords Gb 90.wav",
+  "E": "Drumstation DS00808Kick.wav",
+  "F": "Drumstation DS00808Snare.wav",
+  "G": "Drumstation DS00808Clap.wav",
+  "H": "Drumstation DS00808Cowbell.wav"
+ },
+ "Oberheim DX": {
+  "A": "Oberheim DX - HHC.wav",
+  "B": "Oberheim DX - Rimshot.wav",
+  "C": "Oberheim DX - Tom.wav",
+  "D": "Dub Chords Gm 140.wav",
+  "E": "Oberheim DX - Kick.wav",
+  "F": "Oberheim DX - Snare 1.wav",
+  "G": "Oberheim DX - Clap.wav",
+  "H": "Oberheim DX - Shaker.wav"
+ },
+ "CR-68": {
+  "A": "CR68 P01.wav",
+  "B": "CR68 P02.wav",
+  "C": "CR68 TOM.wav",
+  "D": "Dub Keys C 120.wav",
+  "E": "CR68 KICK1.wav",
+  "F": "CR68 SNR1.wav",
+  "G": "CR68 P03.wav",
+  "H": "CR68 OHH.wav"
+ },
+ "CR-8000": {
+  "A": "CR8KCHAT.WAV",
+  "B": "CR-8000 Claves.wav",
+  "C": "CR-8000 Tom L.wav",
+  "D": "Dub Chords Bbm 90.wav",
+  "E": "CRBASS.WAV",
+  "F": "CR-8000 Snare.wav",
+  "G": "CR-8000 Clap.wav",
+  "H": "CROHH.WAV"
+ },
+ "TR-505": {
+  "A": "TR505clhat.wav",
+  "B": "TR-505 Rimshot.wav",
+  "C": "TR-505 Tom L.wav",
+  "D": "Dub Chords Cm 115.wav",
+  "E": "TR-505 Bassdrum.wav",
+  "F": "TR-505 Snaredrum.wav",
+  "G": "TR-505 Clap.wav",
+  "H": "TR-505 Hat Open.wav"
+ },
+ "TR-66": {
+  "A": "TR-66 66-hh-05.wav",
+  "B": "TR-66 66-rim-01.wav",
+  "C": "TR-66 66-bd-02.wav",
+  "D": "Dub Chords Gb 90.wav",
+  "E": "TR-66 66-bd-01.wav",
+  "F": "TR-66 66-sd-01.wav",
+  "G": "TR-66 66-bd-03.wav",
+  "H": "TR-66 66-hho-03.wav"
+ },
+ "TR-77 Rhythm 77": {
+  "A": "TR-77 Rhythm 77 Roland_TR-77_HH Cl.wav",
+  "B": "TR-77 Rhythm 77 Roland_TR-77_Rim.wav",
+  "C": "TR-77 Rhythm 77 Roland_TR-77_Tom Lo.wav",
+  "D": "Dub Chords Gm 140.wav",
+  "E": "TR-77 Rhythm 77 Roland_TR-77_Kick.wav",
+  "F": "TR-77 Rhythm 77 Roland_TR-77_Snare.wav",
+  "G": "TR-77 Rhythm 77 Roland_TR-77_Clave.wav",
+  "H": "TR-77 Rhythm 77 Roland_TR-77_Guiro.wav"
+ },
+ "TR-808 BlackFace": {
+  "A": "TR-808 CHH.wav",
+  "B": "TR-808 Claves.wav",
+  "C": "TR-808 H-Tom-01.wav",
+  "D": "Dub Keys C 120.wav",
+  "E": "TR-808 Kick-01.wav",
+  "F": "TR-808 Snare-01.wav",
+  "G": "TR-808 Clap.wav",
+  "H": "TR-808 OHH-01.wav"
+ },
+ "DRM1": {
+  "A": "DRM1 Vermona DRM - HHC.wav",
+  "B": "DRM1 Vermona DRM - Clave.wav",
+  "C": "DRM1 Vermona DRM - Tom Low.wav",
+  "D": "Dub Chords Bbm 90.wav",
+  "E": "DRM1 Vermona DRM - Kick.wav",
+  "F": "DRM1 Vermona Drum - Snare.wav",
+  "G": "DRM1 Vermona DRM - Handclap.wav",
+  "H": "DRM1 Vermona DRM - HHO.wav"
+ },
+ "ER-9": {
+  "A": "ER-9 Vermona ER-9 - HHC.wav",
+  "B": "ER-9 Vermona ER-9 - Clave.wav",
+  "C": "ER-9 Vermona ER-9 - Tom.wav",
+  "D": "Dub Chords Cm 115.wav",
+  "E": "ER-9 Vermona ER-9 - Kick.wav",
+  "F": "ER-9 Vermona ER-9 - Snare.wav",
+  "G": "ER-9 Vermona ER-9 - Bongo.wav",
+  "H": "ER-9 Vermona ER-9 - HHO.wav"
+ },
+ "Space Drum": {
+  "A": "Space Drum HHCLOSE1.WAV",
+  "B": "Space Drum RIMSHOT.WAV",
+  "C": "Space Drum TOM1.WAV",
+  "D": "Dub Chords Gb 90.wav",
+  "E": "Space Drum BASS1.WAV",
+  "F": "Space Drum SNARE1.WAV",
+  "G": "Space Drum SEQ1.WAV",
+  "H": "Space Drum COWBELL.WAV"
+ },
+ "Swingin Rhythm": {
+  "A": "Swingin Rhythm WurlitzerSR_HH Cl.wav",
+  "B": "Swingin Rhythm WurlitzerSR_Clave.wav",
+  "C": "Swingin Rhythm WurlitzerSR_Conga Hi.wav",
+  "D": "Dub Chords Gm 140.wav",
+  "E": "Swingin Rhythm WurlitzerSR_Kick.wav",
+  "F": "Swingin Rhythm WurlitzerSR_Snare.wav",
+  "G": "Swingin Rhythm WurlitzerSR_HH Op.wav",
+  "H": "Swingin Rhythm WurlitzerSR_Kick2.wav"
+ },
+ "RX-11": {
+  "A": "RX11clhat.wav",
+  "B": "RX11rim.wav",
+  "C": "RX11sd.wav",
+  "D": "Dub Keys C 120.wav",
+  "E": "RX11 Kick (RX-15 fallback).wav",
+  "F": "RX11sd02.wav",
+  "G": "RX11clap.wav",
+  "H": "RX11ophat.wav"
+ },
+ "RX-15": {
+  "A": "RX15 CLHH.wav",
+  "B": "RX15 RIM SHT.wav",
+  "C": "RX15 TOM1.wav",
+  "D": "Dub Chords Bbm 90.wav",
+  "E": "RX15 BASS D1.wav",
+  "F": "RX15 SNR D1.wav",
+  "G": "RX15 HNDCLAP.wav",
+  "H": "RX15 OPHH.wav"
+ }
+}

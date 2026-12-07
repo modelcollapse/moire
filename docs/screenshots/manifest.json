@@ -1,0 +1,25 @@
+{
+  "version": "1.5.0",
+  "capturedAt": "2026-12-07",
+  "source": "Original JPEG bytes from native Max 9 CUA captures at75% zoom",
+  "transport": "Stopped (Play label), DSP enabled; no audio or physical-controller claim",
+  "runtime_main_sha256": "d13dddf1aa90e477ccb1d6f30734fa1053b5ddb92debfc5080f57f9d38ca11af",
+  "shots": [
+    {
+      "path": "01-mixer-and-patterns.jpg",
+      "bytes": 779227,
+      "sha256": "3a767595f6619bc5756ca3a317b03a581477440707087e7822d7950c15a3ab84"
+    },
+    {
+      "path": "02-lfos-and-steps.jpg",
+      "bytes": 382440,
+      "sha256": "af2903dc35d4691bf25e5cda350f985b4eb02f0f9834cb6a3b34d0761994ec73"
+    },
+    {
+      "path": "03-midi-and-steps.jpg",
+      "bytes": 397235,
+      "sha256": "7dcfdd9132ba0dfeb628757a73f3c78b61d5274b1be4dfb2e4c1e0d6aa253cc2"
+    }
+  ],
+  "demo_state": "Four stored demo patterns; MIDI interface shown, no connected hardware claim"
+}

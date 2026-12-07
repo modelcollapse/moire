@@ -4737,9 +4737,8 @@
     "installed1_6_0AppReplaced": false
   },
   "sourceAcceptance": {
-    "complete": false,
-    "passed": null,
-    "status": "pending_after_UTF8_correction",
-    "scope": "Corrected Max source native checks will be recorded separately; the historical standalone checks do not substitute for them."
+    "status": "accepted_in_separate_source_report",
+    "report": "native-source-patterns-1.6.1.json",
+    "scope": "The corrected Max source passed separate native acceptance. This historical standalone candidate remains unaccepted."
   }
 }

@@ -9,7 +9,7 @@ import argparse, hashlib, json, os, plistlib, re, shutil, struct, subprocess, te
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / 'build' / 'standalone'
-VERSION = '1.5.0'
+VERSION = '1.5.1'
 TEMPLATE = Path('/Applications/FX Patcher.app')
 
 LAUNCHER = r'''#import <Foundation/Foundation.h>

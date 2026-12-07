@@ -1,0 +1,167 @@
+{
+  "version": "1.5.1",
+  "status": "PASSED",
+  "scope": "Native Max 9 full instrument with speaker DACs removed: actual native widget outlets and production scripts, LFO target movement/restoration and production clock; separate physical CUA outlet probe. No new audio/listening or hardware claim.",
+  "native_checks": {
+    "chain_on_native_route": true,
+    "midi_map_native_route": true,
+    "lfo_on1_native_route": true,
+    "lfo_on2_native_route": true,
+    "lfo_on3_native_route": true,
+    "lfo_on4_native_route": true,
+    "lfo_on5_native_route": true,
+    "lfo_on6_native_route": true,
+    "lfo_on7_native_route": true,
+    "lfo_on8_native_route": true,
+    "lfo1_native_motion_and_restore": true,
+    "lfo2_native_motion_and_restore": true,
+    "lfo3_native_motion_and_restore": true,
+    "lfo4_native_motion_and_restore": true,
+    "lfo5_native_motion_and_restore": true,
+    "lfo6_native_motion_and_restore": true,
+    "lfo7_native_motion_and_restore": true,
+    "lfo8_native_motion_and_restore": true,
+    "chain_order_and_loop": true,
+    "chain_at_least_five_recalls": true,
+    "chain_each_entry_sixteen_real_clock_ticks": true,
+    "play_stopped": true,
+    "chain_off": true,
+    "speakers_muted": true,
+    "dsp_unchanged": true
+  },
+  "native_checks_passed": 25,
+  "chain_recalls": [
+    {
+      "slot": 1,
+      "clock_tick": 0,
+      "elapsed_ms": 2952
+    },
+    {
+      "slot": 3,
+      "clock_tick": 16,
+      "elapsed_ms": 3754
+    },
+    {
+      "slot": 2,
+      "clock_tick": 32,
+      "elapsed_ms": 4550
+    },
+    {
+      "slot": 5,
+      "clock_tick": 48,
+      "elapsed_ms": 5356
+    },
+    {
+      "slot": 1,
+      "clock_tick": 64,
+      "elapsed_ms": 6143
+    },
+    {
+      "slot": 3,
+      "clock_tick": 80,
+      "elapsed_ms": 6955
+    },
+    {
+      "slot": 2,
+      "clock_tick": 96,
+      "elapsed_ms": 7751
+    }
+  ],
+  "real_lfo_target_tests": [
+    {
+      "lfo": 1,
+      "target": "A_Pan",
+      "minimum": -0.7,
+      "maximum": 0.6657395614066075,
+      "restored": 0,
+      "passed": true
+    },
+    {
+      "lfo": 2,
+      "target": "B_Pan",
+      "minimum": -0.7,
+      "maximum": 0.6657395614066075,
+      "restored": 0,
+      "passed": true
+    },
+    {
+      "lfo": 3,
+      "target": "C_Pan",
+      "minimum": -0.7,
+      "maximum": 0.6657395614066075,
+      "restored": 0,
+      "passed": true
+    },
+    {
+      "lfo": 4,
+      "target": "D_Pan",
+      "minimum": -0.7,
+      "maximum": 0.6657395614066075,
+      "restored": 0,
+      "passed": true
+    },
+    {
+      "lfo": 5,
+      "target": "E_Pan",
+      "minimum": -0.7,
+      "maximum": 0.6657395614066075,
+      "restored": 0,
+      "passed": true
+    },
+    {
+      "lfo": 6,
+      "target": "F_Pan",
+      "minimum": -0.7,
+      "maximum": 0.6657395614066075,
+      "restored": 0,
+      "passed": true
+    },
+    {
+      "lfo": 7,
+      "target": "G_Pan",
+      "minimum": -0.7,
+      "maximum": 0.6657395614066075,
+      "restored": 0,
+      "passed": true
+    },
+    {
+      "lfo": 8,
+      "target": "H_Pan",
+      "minimum": -0.7,
+      "maximum": 0.6657395614066075,
+      "restored": 0,
+      "passed": true
+    }
+  ],
+  "production_main_sha256": "e4cb7204b52ab6591eda7d13ef2eee52a2a04682be4d5bd6490b032695ac6173",
+  "native_report_sha256": "bd7e4bf5d3b772faf6b72dbe5476837247a65116c40bba2c38da2385e809ff34",
+  "physical_mouse_probe": {
+    "old_mouse_outlet_sent_off_after_pointer_left": true,
+    "fixed_value_outlet_click_states": [
+      0,
+      1
+    ],
+    "report_sha256": "4504af70900616978b115c1be58252f6f69a93886f161e96b1884de16df656ed"
+  },
+  "compiled_app": {
+    "status": "COMPILED_APP_VERIFIED",
+    "version": "1.5.1",
+    "controls": {
+      "chain_on": true,
+      "midi_map": true,
+      "lfo_on1": true,
+      "lfo_on2": true,
+      "lfo_on3": true,
+      "lfo_on4": true,
+      "lfo_on5": true,
+      "lfo_on6": true,
+      "lfo_on7": true,
+      "lfo_on8": true
+    },
+    "required_scripts_match": true,
+    "extracted_signature_verified": true,
+    "archive_sha256": "3605ce0e1632f66328480a4f55eea4d2516b8f0681582c1a062cdde00baa25fc",
+    "bytes": 185973398,
+    "collective_sha256": "c4539c0ea66553ae0250f63ff86d97d6d7460167eac256efdd6b6de9503dcfdb"
+  }
+}

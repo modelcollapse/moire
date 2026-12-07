@@ -1,8 +1,10 @@
-# Moiré 1.5.0
+# Moiré 1.5.1
 
 Eight-voice sample rhythm instrument for live dub, built in Max 9.
 
-[**Download the macOS app and complete Max source**](https://github.com/modelcollapse/moire/releases/tag/v1.5.0) · [Quick start](QUICK_START.md) · [Live controls](docs/PERFORMANCE.md) · [BitStream mapping](docs/BITSTREAM.md) · [Changes](CHANGELOG.md)
+[**Download the macOS app and complete Max source**](https://github.com/modelcollapse/moire/releases/tag/v1.5.1) · [Quick start](QUICK_START.md) · [Live controls](docs/PERFORMANCE.md) · [BitStream mapping](docs/BITSTREAM.md) · [Changes](CHANGELOG.md)
+
+Version 1.5.1 fixes the Chain, MIDI Map and eight LFO on/off buttons. Their displayed state now drives the instrument; moving the pointer away no longer changes their internal state.
 
 ## Play
 
@@ -14,7 +16,7 @@ The app saves kits, patterns, MIDI mappings and recordings in **~/Documents/Moir
 
 ## Interface
 
-Original native Max screenshots captured December 7, 2026, with playback stopped. These are source-mode demonstration states; the [capture manifest](docs/screenshots/manifest.json) records their hashes.
+Original native Max 9 screenshots of Moiré 1.5.0 captured December 7, 2026, with playback stopped. Version 1.5.1 retains these controls and their layout. These are source-mode demonstration states; the [capture manifest](docs/screenshots/manifest.json) records the original version and hashes.
 
 ![Mixer, voice controls and patterns](docs/screenshots/01-mixer-and-patterns.jpg)
 
@@ -23,6 +25,8 @@ Original native Max screenshots captured December 7, 2026, with playback stopped
 ![MIDI mapping and rhythm steps](docs/screenshots/03-midi-and-steps.jpg)
 
 ## Source and verification
+
+The 1.5.1 [native switch and chain report](verification/native-switches-1.5.1.json) records **25 passing full-instrument checks**: all ten switch routes, eight LFO target movements/restores, and a looping chain with 16 production clock ticks between entries. A separate native mouse probe reproduced the old hover-outlet failure. These checks ran with speaker outputs removed; they do not claim a fresh audio or listening pass.
 
 The maintained builder is **tools/build_moire.py**; rebuild with `python3 tools/build_moire.py`. Make structural edits in the builder. Saving edits directly into the generated Max patch does not update the builder. See [standalone builds](docs/BUILD.md), [checks](tests/README.md) and [origin](ORIGIN.md).
 

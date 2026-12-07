@@ -1,4 +1,4 @@
-# Moiré 1.5.0 — Quick start
+# Moiré 1.5.1 — Quick start
 
 Moiré is an eight-voice sample rhythm instrument for live dub. Each voice combines its own rhythm, sample, filter, level and effect sends. The macOS app runs without Max; the editable source opens in Max 9.
 
@@ -28,6 +28,8 @@ The app stores its editable data in **~/Documents/Moire Data**. On opening, it a
 2. A pattern includes samples, sound controls, rhythm, E/F steps, Chance and sample trim/direction. Levels, tempo, voice locks and momentary throws stay outside pattern recall.
 3. Enter a **Chain** such as `1 1 4 2`, press Return, choose **Bars** per entry, then turn **Chain** on. It starts on the next bar, repeats, retains repeated entries and skips empty slots.
 4. Pattern stores and chain edits save automatically. Chain starts off when the instrument opens.
+
+For a quick check, enter `1 2`, press Return, set Bars to **1**, turn Chain on and press Play. Both slots must already be stored. The red pattern frame moves once per bar and loops. Stop pauses its position; turn Chain off and on to restart from the first entry.
 
 Use **Store** in the Kit controls to add a kit and **Save** to write the kit collection. Kits and patterns are separate collections.
 

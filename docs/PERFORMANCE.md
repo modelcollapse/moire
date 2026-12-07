@@ -1,4 +1,4 @@
-# Live controls — 1.5.0
+# Live controls — 1.5.1
 
 - **Echo ↗ / Spring ↗:** hold either button on a voice to send it fully into that effect. Release restores its send knob; the effect tail continues. Mouse and MIDI holds combine. Stop, Reset, changing button mode or changing MIDI input releases all throws.
 - **Lock:** protects the voice's sample, sound controls, rhythms and mute switches from both dice. Manual edits, kit selection, pattern recalls and LFOs still work. Tempo remains global.

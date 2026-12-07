@@ -53,6 +53,23 @@ route = one('route A B C D E F G H')
 wire(trim, 0, route, 0)
 pattern = next(i for i, b in B.items() if b.get('filename') == 'moire.patterns.js')
 pattern_names = set(next(b['text'][6:].split() for b in B.values() if b.get('text', '').startswith('names A_')))
+
+
+def state_control(name, handler_text, receiver):
+    """Toggle activation is outlet 0; outlet 2 reports mouse hover, not state."""
+    control = byname[name]
+    handler = one(handler_text)
+    assert B[control]['maxclass'] == 'textbutton' and B[control]['mode'] == 1
+    assert (control, 0, handler, 0) in E, f'{name}: toggle state must use outlet 0, not mouse-hover outlet 2'
+    assert not targets(control, 2), f'{name}: mouse-hover outlet must not control instrument state'
+    wire(handler, 0, receiver, 0)
+
+
+state_control('chain_on', 'prepend chainon', pattern)
+state_control('midi_map', 'prepend learn', one('js moire.map.js'))
+for lfo_index in range(8):
+    state_control(f'lfo_on{lfo_index + 1}', f'prepend on {lfo_index}', one('js moire.lfo.js 8'))
+
 for v, mid in zip('ABCDEFGH', ('obj-15', 'obj-237', 'obj-254', 'obj-342', 'obj-364', 'obj-554', 'obj-33', 'obj-70')):
     for suffix in ('SampleStart', 'SampleLength', 'Chance', 'Reverse', 'Lock'):
         assert v + '_' + suffix in byname

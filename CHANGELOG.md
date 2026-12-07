@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.1 — 2026-12-07
+- Fixed the Chain, MIDI Map and all eight LFO on/off buttons to send their toggle state instead of mouse-hover state. Their internal enable state now follows the displayed switch even after the pointer leaves.
+- Added graph regressions for all ten controls, including their connections to the production scripts. The existing pattern, timing and audio engines remain unchanged.
+
 ## 1.5.0 — 2026-12-07
 - Separate momentary echo and spring throws on every voice. BitStream Buttons mode selects Mute, Echo throws, Spring throws or Lock; encoder+button retains filter type. Releases preserve send knobs and effect tails.
 - Voice locks protect all voice settings, samples and mutes from both dice, including A's legacy mute names.

@@ -375,7 +375,7 @@ _pinput=obj('alloff',ni=2,ot=[''],cls='message'); line(mim,1,_pinput,0); line(_p
 MAPJS=mj
 lab([16,MBODY+3,40,16],'Map',LAB,0,True); lab([156,MBODY+3,40,16],'Control',LAB,0,True)
 mon=obj(None,None,1,3,['','','int'],cls='textbutton'); text_toggle(mon,'On','Off',[88,MBODY,56,22],'midi_map','Map mode: pick a control on the right, then move a knob, fader or button on your controller.')
-mpo=obj('prepend learn',ot=['']); line(mon,2,mpo,0); line(mpo,0,mj,0)
+mpo=obj('prepend learn',ot=['']); line(mon,0,mpo,0); line(mpo,0,mj,0)
 mtg=obj(None,None,1,3,['int','',''],cls='umenu',pres=[196,MBODY,260,22],items=['none']+[q for t in LFOT for q in (',',t[1])],fontname='Helvetica',fontsize=LAB,
         bgcolor=[1,1,1,1],textcolor=[0,0,0,1],color=[0,0,0,1],annotation='Map mode: the control to map.')
 mnl=obj('zl.lookup',ni=2,ot=['','']); mnm=obj('none '+' '.join(t[0] for t in LFOT),ni=2,ot=[''],cls='message'); line(lb,0,mnm,0); line(mnm,0,mnl,1)
@@ -415,7 +415,7 @@ text_toggle(CHO,'Chain on','Chain',[972,PT+2,68,22],'chain_on','Chain on: step t
 [x_['box'].update(fontsize=LAB) for x_ in front if x_['box']['id']==CHO]
 _cpt=obj('prepend chain',ot=['']); line(CHT,0,_cpt,0)
 _cpb=obj('prepend bars',ot=['']); line(CHB,0,_cpb,0)
-_cpo=obj('prepend chainon',ot=['']); line(CHO,2,_cpo,0)
+_cpo=obj('prepend chainon',ot=['']); line(CHO,0,_cpo,0)
 _cpc=obj('prepend count',ot=[''])   # driven before broadcasting each swung step
 CHAININ=[_cpt,_cpb,_cpo,_cpc]
 panel([8,MXT,W-16,26],[0.2,0.205,0.22,1])
@@ -442,7 +442,7 @@ for i_ in range(NLFO):
     x0=16+(i_%2)*520; y0=LBODY+(i_//2)*26
     lab([x0,y0+3,44,16],f'LFO {i_+1}',LAB,0,True)
     on_=obj(None,None,1,3,['','','int'],cls='textbutton'); text_toggle(on_,'On','Off',[x0+46,y0,40,22],f'lfo_on{i_+1}',f'LFO {i_+1}: on or off. Off puts the control back where it was.')
-    pon=obj(f'prepend on {i_}',ot=['']); line(on_,2,pon,0); line(pon,0,lfo,0)
+    pon=obj(f'prepend on {i_}',ot=['']); line(on_,0,pon,0); line(pon,0,lfo,0)
     tm=obj(None,None,1,3,['int','',''],cls='umenu',pres=[x0+90,y0,140,22],items=['none']+[q for t in LFOT for q in (',',t[1])],
            fontname='Helvetica',fontsize=LAB,varname=f'lfo_target{i_+1}',annotation=f'LFO {i_+1}: what it moves.',bgcolor=[1,1,1,1],textcolor=[0,0,0,1],color=[0,0,0,1])
     ti=obj(f'prepend target {i_}',ot=['']);
